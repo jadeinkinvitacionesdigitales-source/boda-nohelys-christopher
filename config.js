@@ -22,8 +22,8 @@ window.BODA = {
   drive: '',
 
   // Canción: pon el archivo en media/ (ej. 'media/nobody-gets-me.mp3'). Vacío = sin música.
-  cancion: '',
-  cancionInicio: 40, // segundos: empieza en el minuto 0:40
+  cancion: 'media/cancion.mp3', // Nobody Gets Me (SZA cover) · Queen Charlotte, ya recortada desde el minuto 0:40
+  cancionInicio: 0, // el archivo ya empieza en el 0:40
 
   // Fotos de los novios (solo de los dos juntos). Vacías = recuadro "Foto de los novios".
   // Después de "|" va qué parte de la foto se ve cuando se recorta (horizontal vertical).
