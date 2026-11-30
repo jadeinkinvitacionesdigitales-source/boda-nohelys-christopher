@@ -1,0 +1,46 @@
+<!doctype html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<link href="https://fonts.googleapis.com/css2?family=Bodoni+Moda:opsz,wght@6..96,400&family=Courier+Prime&family=Pinyon+Script&display=swap" rel="stylesheet">
+<style>
+  html, body { margin: 0; width: 1200px; height: 630px; overflow: hidden; }
+  body {
+    background: repeating-linear-gradient(90deg, #782f40 0 40px, #a2c0dd 40px 80px);
+    display: flex; align-items: center; justify-content: center;
+    font-family: "Bodoni Moda", serif; color: #782f40;
+  }
+  .tarjeta {
+    position: relative; width: 1060px; height: 540px;
+    background: #f3ece0; border-radius: 18px;
+    display: grid; grid-template-columns: 400px 1fr; align-items: center;
+    box-shadow: 0 12px 30px rgba(73, 11, 26, .35);
+  }
+  .tarjeta::before { content: ""; position: absolute; inset: 14px; border: 2px solid #782f40; opacity: .5; border-radius: 10px; pointer-events: none; }
+  .foto {
+    margin-left: 40px; width: 340px; height: 460px; border-radius: 170px 170px 10px 10px;
+    background: url("../media/fotos/portada.webp") 50% 8% / cover no-repeat;
+    outline: 2px solid #a2c0dd; outline-offset: 8px;
+  }
+  .texto { text-align: center; padding: 0 40px; }
+  .lazo { color: #a2c0dd; font-size: 34px; line-height: 1; }
+  .ante { margin: 10px 0 0; font-family: "Courier Prime", monospace; font-size: 20px; letter-spacing: .3em; text-transform: uppercase; color: #525050; }
+  .nombres { margin: 6px 0 4px; font-family: "Pinyon Script", cursive; font-size: 92px; line-height: 1.05; }
+  .y { display: block; font-family: "Bodoni Moda", serif; font-style: italic; font-size: 34px; color: #a2c0dd; line-height: 1; }
+  .fecha { margin: 14px 0 0; font-size: 28px; letter-spacing: .12em; text-transform: uppercase; }
+  .lugar { margin: 10px 0 0; font-family: "Courier Prime", monospace; font-size: 19px; color: #525050; }
+</style>
+</head>
+<body>
+  <div class="tarjeta">
+    <div class="foto"></div>
+    <div class="texto">
+      <span class="lazo">♥</span>
+      <p class="ante">Nuestra boda</p>
+      <p class="nombres">Nohelys<span class="y">&amp;</span>Christopher</p>
+      <p class="fecha">Sábado · 6 · marzo · 2027</p>
+      <p class="lugar">JW Marriott Panamá · Salón Vista Pacific</p>
+    </div>
+  </div>
+</body>
+</html>

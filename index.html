@@ -1,0 +1,269 @@
+<!doctype html>
+<html lang="es" translate="no" class="notranslate">
+<head>
+<meta charset="utf-8">
+<title>Nohelys &amp; Christopher · Nuestra boda</title>
+<meta name="description" content="Será un día para celebrar el amor · Sábado 6 de marzo de 2027 · JW Marriott Panamá">
+<meta property="og:type" content="website">
+<meta property="og:url" content="https://jadeinkinvitacionesdigitales-source.github.io/boda-nohelys-christopher/">
+<meta property="og:title" content="Nohelys &amp; Christopher · Nuestra boda">
+<meta property="og:description" content="Será un día para celebrar el amor · Sábado 6 de marzo de 2027 · JW Marriott Panamá">
+<meta property="og:image" content="https://jadeinkinvitacionesdigitales-source.github.io/boda-nohelys-christopher/img/vista-previa.jpg">
+<meta property="og:image:type" content="image/jpeg">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="google" content="notranslate">
+<meta name="theme-color" content="#490B1A">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Bodoni+Moda:opsz,wght@6..96,400;6..96,500&family=Cormorant+Garamond:ital,wght@0,400;0,500;1,400&family=Courier+Prime&family=Pinyon+Script&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="css/estilos.css?v=2">
+</head>
+<body class="sobre-cerrado">
+
+<!-- ============ SOBRE DE APERTURA (primeros 10 s del video) ============ -->
+<button class="sobre" id="sobre" type="button" aria-label="Abrir la invitación">
+  <video id="sobre-video" src="media/sobre-apertura.mp4" poster="media/sobre-poster.jpg" muted playsinline preload="auto"></video>
+  <span class="sobre-texto" id="sobre-texto">
+    <span class="sobre-ante">Nuestra boda</span>
+    <span class="sobre-nombres">Nohelys &amp; Christopher</span>
+    <span class="sobre-toca">Toca para abrir</span>
+  </span>
+</button>
+
+<!--
+  CORTES ENTRE SECCIONES: data-ola="arriba:COLOR" o data-ola="abajo:COLOR"
+  dibuja una ola difuminada (3 capas) del color de la sección vecina. Colores: beige, vino, rayas.
+-->
+<main id="invitacion">
+
+  <!-- ============ FOTO DE LOS NOVIOS ============ -->
+  <section class="hero" id="inicio">
+    <div class="foto foto-difuminada" data-foto="portada"></div>
+    <div class="hero-texto">
+      <p class="sobre-ante">Nuestra boda</p>
+      <p class="hero-nombres">Nohelys <span>&amp;</span> Christopher</p>
+    </div>
+  </section>
+
+  <!-- ============ TARJETA DE ENCAJE SOBRE RAYAS ============ -->
+  <section class="portada rayas" id="save-the-date" data-ola="arriba:beige abajo:vino">
+    <div class="encaje aparece">
+      <div class="encaje-texto">
+        <span class="encaje-lazo" aria-hidden="true">♥</span>
+        <p class="mono">Junto a nuestras familias</p>
+        <p class="titulo-caps">Invitación<br>de boda</p>
+        <h1 class="nombres-script">Nohelys<span class="y">&amp;</span>Christopher</h1>
+        <p class="puntos" aria-hidden="true">• • • • • • • • •</p>
+        <p class="mono">Los invitamos a celebrar nuestra boda</p>
+        <p class="fecha-corta">06 · 03 · 2027</p>
+      </div>
+    </div>
+  </section>
+
+  <!-- ============ SAVE THE DATE ============ -->
+  <section class="oscura fecha-grande" data-ola="abajo:beige">
+    <p class="frase-script">¡Llegó nuestro gran día!</p>
+    <p class="dia-numero" aria-hidden="true">06</p>
+    <p class="dia-mes"><span class="visualmente-oculto">06 </span>de Marzo</p>
+    <p class="anio mono">Sábado · 2027</p>
+    <p class="agenda">¡Agenda nuestra fecha!</p>
+    <div class="cuenta" id="cuenta" role="timer" aria-label="Tiempo que falta para la boda">
+      <div><span id="cr-dias">0</span><small>Días</small></div>
+      <div><span id="cr-horas">00</span><small>Horas</small></div>
+      <div><span id="cr-min">00</span><small>Min</small></div>
+      <div><span id="cr-seg">00</span><small>Seg</small></div>
+    </div>
+    <a class="boton boton-claro" id="agendar" href="#" target="_blank" rel="noopener">Agendar la fecha <span aria-hidden="true">›</span></a>
+  </section>
+
+  <!-- ============ PASE PERSONAL (solo con ?n=Nombre&p=2 en el enlace) ============ -->
+  <section class="seccion pase-sec" id="pase" hidden>
+    <div class="pase aparece">
+      <p class="mono">Este pase es para</p>
+      <p class="pase-nombre" id="pase-nombre"></p>
+      <div class="pase-puestos" id="pase-puestos">
+        <span class="pase-num" id="pase-num"></span>
+        <span class="mono" id="pase-lbl">puestos</span>
+      </div>
+      <p class="texto" id="pase-texto"></p>
+    </div>
+  </section>
+
+  <!-- ============ ITINERARIO ============ -->
+  <section class="seccion" id="itinerario">
+    <h2 class="titulo aparece"><span class="caps">Itinerario</span><span class="script">de la Boda</span></h2>
+    <p class="monograma aparece" aria-hidden="true"><span>N</span><span class="amp">&amp;</span><span>C</span></p>
+
+    <img class="dibujo dibujo-ciudad aparece" src="media/panama.webp" alt="" loading="lazy">
+    <p class="lugar-nombre aparece">JW Marriott Panamá</p>
+    <p class="mono aparece">Salón Vista Pacific · Piso 66</p>
+    <a class="boton aparece" id="ver-ubicacion" href="#" target="_blank" rel="noopener">Ver ubicación <span aria-hidden="true">›</span></a>
+
+    <ol class="linea-tiempo aparece">
+      <li><span class="icono" aria-hidden="true">♥</span><span class="evento-script">Ceremonia</span></li>
+      <li><span class="icono" aria-hidden="true">♥</span><span class="evento-script">Cóctel</span></li>
+      <li><span class="icono" aria-hidden="true">♥</span><span class="evento-script">Comida</span></li>
+      <li><span class="icono" aria-hidden="true">♥</span><span class="evento-script">Baile</span></li>
+      <li><span class="icono" aria-hidden="true">♥</span><span class="evento-script">¡y más baile!</span></li>
+    </ol>
+  </section>
+
+  <section class="foto-suelta">
+    <div class="foto foto-difuminada" data-foto="dressCode"></div>
+  </section>
+
+  <!-- ============ DRESS CODE ============ -->
+  <section class="seccion" id="dress-code">
+    <h2 class="titulo aparece"><span class="caps">Dress</span><span class="script">Code</span></h2>
+    <img class="dibujo dibujo-pareja aparece" src="media/pareja.webp" alt="" loading="lazy">
+    <p class="codigo aparece">Funky formal</p>
+    <p class="texto aparece">Mujeres: vestido largo elegante<br>Hombres: traje</p>
+
+    <p class="linea-titulo aparece"><span>Colores reservados</span></p>
+    <ul class="paleta aparece" aria-label="Colores reservados: no usar">
+      <li><span style="background:#ffffff"></span>Blanco</li>
+      <li><span style="background:#f4efe4"></span>Marfil</li>
+      <li><span style="background:#85865b"></span>Verde oliva</li>
+    </ul>
+    <p class="mono aparece">Con cariño te pedimos evitar los tonos blancos y el verde oliva</p>
+    <p class="gracias-script aparece">¡Lo apreciamos mucho!</p>
+  </section>
+
+  <section class="foto-suelta">
+    <div class="foto foto-difuminada" data-foto="obsequios"></div>
+  </section>
+
+  <!-- ============ OBSEQUIOS ============ -->
+  <section class="seccion" id="obsequios" data-ola="abajo:vino">
+    <svg class="icono-linea aparece" viewBox="0 0 48 48" aria-hidden="true"><path d="M8 20h32v22H8zM5 13h38v7H5zM24 13v29M24 13c-3-7-12-8-12-2 0 2 3 2 12 2zm0 0c3-7 12-8 12-2 0 2-3 2-12 2z" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linejoin="round"/></svg>
+    <h2 class="titulo aparece"><span class="caps">Obsequios</span></h2>
+    <p class="texto aparece">Nuestro mejor regalo es tu presencia, pero si tu deseo es tener un detalle con nosotros, puedes elegir alguna de estas opciones:</p>
+    <button class="boton aparece" type="button" data-abrir="modal-obsequios">Ver opciones <span aria-hidden="true">›</span></button>
+    <p class="gracias-script aparece">¡Gracias infinitas!</p>
+  </section>
+
+  <!-- ============ ÁLBUM Y FOTOS DE LOS INVITADOS ============ -->
+  <section class="oscura album" id="fotos" data-ola="abajo:beige">
+    <h2 class="titulo titulo-claro aparece"><span class="caps">Álbum</span><span class="script">de los Novios</span></h2>
+    <div class="carrusel" id="carrusel" tabindex="0" aria-label="Fotos de los novios"></div>
+    <div class="carrusel-puntos" id="carrusel-puntos" aria-hidden="true"></div>
+
+    <div class="galeria aparece">
+      <svg class="icono-linea icono-claro" viewBox="0 0 48 48" aria-hidden="true"><path d="M6 15h9l3-5h12l3 5h9v24H6z" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linejoin="round"/><circle cx="24" cy="26" r="7.5" fill="none" stroke="currentColor" stroke-width="1.6"/></svg>
+      <h2 class="titulo titulo-claro"><span class="caps">Nuestra</span><span class="script">galería</span></h2>
+      <p class="texto">Nos encantaría ver nuestra boda a través de tus ojos. ¡Sube tus mejores fotos!</p>
+      <a class="boton boton-claro" id="btn-drive" href="#" target="_blank" rel="noopener" hidden>
+        <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 16V4m0 0-5 5m5-5 5 5M4 16v3a1 1 0 0 0 1 1h14a1 1 0 0 0 1-1v-3" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg>
+        Subir mis fotos
+      </a>
+    </div>
+  </section>
+
+  <!-- ============ ¿BAILAMOS? (las canciones llegan al panel) ============ -->
+  <section class="seccion" id="playlist">
+    <p class="circulo circulo-lleno aparece" aria-hidden="true">♫</p>
+    <h2 class="titulo aparece"><span class="caps">¿Bailamos?</span></h2>
+    <p class="texto aparece">Comparte esas canciones que no pueden faltar y haz que todos bailen.</p>
+    <form class="form-cancion aparece" id="form-cancion" novalidate>
+      <label for="c-cancion">Canción y artista</label>
+      <input id="c-cancion" name="cancion" type="text" maxlength="150" placeholder="Ej.: Vivir mi vida – Marc Anthony" autocomplete="off">
+      <p class="aviso-form" id="c-aviso" role="status" hidden></p>
+      <button class="boton" type="submit">
+        <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M9 18V6l11-2v12" fill="none" stroke="currentColor" stroke-width="1.8"/><circle cx="6.5" cy="18" r="2.5" fill="none" stroke="currentColor" stroke-width="1.8"/><circle cx="17.5" cy="16" r="2.5" fill="none" stroke="currentColor" stroke-width="1.8"/></svg>
+        Enviar canción
+      </button>
+    </form>
+  </section>
+
+  <!-- ============ AVISO PARA PAPÁS (solo en el enlace con ?ninos=1) ============ -->
+  <section class="seccion aviso-ninos" id="aviso-ninos" hidden>
+    <div class="tarjeta tarjeta-azul aparece">
+      <span class="encaje-lazo" aria-hidden="true">♥</span>
+      <h2 class="titulo"><span class="caps">Aviso</span><span class="script">para papás</span></h2>
+      <p class="texto">Tus pequeños están contemplados en nuestra celebración y queremos que tengas toda la información para decidir con tranquilidad. Durante la fiesta habrá:</p>
+      <ul class="lista-aviso">
+        <li>Luces tipo láser y de discoteca</li>
+        <li>Consumo de bebidas alcohólicas</li>
+        <li>Parejas del mismo sexo</li>
+      </ul>
+      <p class="texto">Si decides que tu pequeño no nos acompañe, por favor avísanos con tiempo, ya que contamos con su puesto.</p>
+    </div>
+  </section>
+
+  <!-- ============ RSVP ============ -->
+  <section class="seccion" id="rsvp">
+    <p class="circulo aparece" aria-hidden="true">♥</p>
+    <h2 class="titulo aparece"><span class="caps">Confirma</span><span class="script">tu asistencia</span></h2>
+    <p class="texto aparece">Tu compañía le dará aún más significado a este día. Te invitamos a confirmar tu asistencia para esperarte con ilusión.</p>
+    <p class="mono aparece">Por favor confirma antes del <span data-dato="rsvpLimite">15 de enero de 2027</span></p>
+    <button class="boton aparece" type="button" data-abrir="modal-rsvp">Confirma aquí <span aria-hidden="true">›</span></button>
+  </section>
+
+  <section class="foto-suelta foto-bn" data-ola="abajo:vino">
+    <div class="foto foto-difuminada" data-foto="final"></div>
+  </section>
+
+  <!-- ============ PIE ============ -->
+  <footer class="oscura pie">
+    <p class="monograma monograma-claro" aria-hidden="true"><span>N</span><span class="amp">&amp;</span><span>C</span></p>
+    <p class="gracias-script">Será un día para celebrar el amor</p>
+    <nav aria-label="Secciones">
+      <a href="#save-the-date">Save the date</a>
+      <a href="#itinerario">Itinerario</a>
+      <a href="#dress-code">Dress code</a>
+      <a href="#obsequios">Obsequios</a>
+      <a href="#fotos">Fotos</a>
+      <a href="#playlist">Canciones</a>
+      <a href="#rsvp">RSVP</a>
+    </nav>
+    <p class="mono pie-firma">Nohelys &amp; Christopher · 2027</p>
+  </footer>
+</main>
+
+<!-- Botón de música (aparece si hay canción en config.js) -->
+<button class="musica" id="musica" type="button" aria-label="Reproducir música" hidden><span aria-hidden="true">♪</span></button>
+
+<!-- ============ VENTANAS ============ -->
+<dialog class="modal" id="modal-obsequios" aria-labelledby="t-obsequios">
+  <h2 id="t-obsequios" class="titulo"><span class="caps">Obsequios</span></h2>
+  <div class="opcion">
+    <p class="opcion-titulo">Lluvia de sobres</p>
+    <p class="texto">El día de la boda tendremos un buzón para recibir tus sobres.</p>
+  </div>
+  <form method="dialog"><button class="boton">Cerrar</button></form>
+</dialog>
+
+<dialog class="modal" id="modal-rsvp" aria-labelledby="t-rsvp">
+  <h2 id="t-rsvp" class="titulo"><span class="caps">Confirma</span><span class="script">tu asistencia</span></h2>
+  <form id="form-rsvp" class="formulario" novalidate>
+    <label for="r-nombre">Tu nombre</label>
+    <input id="r-nombre" name="nombre" type="text" autocomplete="name" required maxlength="120">
+    <fieldset>
+      <legend>¿Asistirás?</legend>
+      <div class="opciones">
+        <label><input type="radio" name="asiste" value="si" required><span>Sí, ahí estaré</span></label>
+        <label><input type="radio" name="asiste" value="no"><span>No podré ir</span></label>
+      </div>
+    </fieldset>
+    <div id="campo-personas">
+      <label for="r-personas">Número de personas</label>
+      <select id="r-personas" name="personas"></select>
+    </div>
+    <label for="r-mensaje">Mensaje para los novios (opcional)</label>
+    <textarea id="r-mensaje" name="mensaje" maxlength="500"></textarea>
+    <p class="error" id="r-error" role="alert"></p>
+    <p class="aviso-form" id="r-aviso" role="status" hidden></p>
+    <div class="acciones">
+      <button class="boton" type="submit">Enviar confirmación</button>
+      <button class="boton boton-secundario" type="button" data-cerrar>Cancelar</button>
+    </div>
+  </form>
+</dialog>
+
+<script src="config.js?v=5"></script>
+<script src="js/invitacion.js?v=4"></script>
+</body>
+</html>
