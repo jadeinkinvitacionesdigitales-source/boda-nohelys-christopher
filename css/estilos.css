@@ -49,7 +49,7 @@ body.sobre-cerrado { overflow: hidden; }
   position: fixed; inset: 0; z-index: 100;
   display: block; width: 100%; padding: 0; border: 0; margin: 0;
   background: #efe8dc; cursor: pointer;
-  transition: opacity 1s ease, visibility 1s;
+  transition: opacity .35s ease, visibility .35s;
   -webkit-tap-highlight-color: transparent;
 }
 .sobre video { width: 100%; height: 100%; object-fit: cover; display: block; }
@@ -154,11 +154,6 @@ body.sobre-cerrado { overflow: hidden; }
 .hero .foto.vacia::after { margin-bottom: 30%; }
 
 /* ---------- Cortes con ola difuminada (3 capas, las pone invitacion.js) ---------- */
-.ola { position: absolute; left: 0; width: 100%; height: 64px; display: block; pointer-events: none; z-index: 1; }
-.ola-abajo { bottom: -1px; }
-.ola-arriba { top: -1px; transform: scaleY(-1); }
-.ola-beige { fill: var(--beige); }
-.ola-vino { fill: var(--vino); }
 
 /* ---------- Secciones oscuras (vino) ---------- */
 .oscura { position: relative; background: var(--vino); color: var(--beige); text-align: center; }
@@ -187,15 +182,15 @@ body.sobre-cerrado { overflow: hidden; }
 .texto { font-size: 18px; line-height: 1.55; max-width: 360px; margin: 10px auto 0; }
 .seccion .mono { margin-top: 10px; }
 .monograma {
-  width: 132px; height: 132px; margin: 22px auto 10px;
-  display: flex; align-items: center; justify-content: center; gap: 2px;
-  border-radius: 50%;
-  border: 2px dotted var(--burgundy);
-  box-shadow: inset 0 0 0 6px var(--beige), inset 0 0 0 7px var(--azul);
-  font-family: var(--f-script); font-size: 46px; line-height: 1;
+  display: block;
+  width: clamp(76px, 22vw, 116px);
+  aspect-ratio: 915 / 1150;
+  margin: 22px auto 10px;
+  background: #153454;
+  -webkit-mask: url("../media/monograma-nc.png") center / 224% auto no-repeat;
+  mask: url("../media/monograma-nc.png") center / 224% auto no-repeat;
 }
-.monograma .amp { font-family: var(--f-caps); font-style: italic; font-size: 18px; color: var(--azul); margin: 0 2px; }
-.monograma-claro { border-color: var(--azul); box-shadow: inset 0 0 0 6px var(--vino), inset 0 0 0 7px rgba(243, 236, 224, .5); color: var(--beige); }
+.monograma-claro { background: #efe3c6; }
 .dibujo { display: block; margin: 10px auto 6px; height: auto; }
 .dibujo-ciudad { width: min(360px, 100%); margin-top: 26px; }
 .dibujo-copas { width: 120px; margin-top: 34px; }
@@ -378,7 +373,7 @@ body.sobre-cerrado { overflow: hidden; }
 .familias p { margin: 3px 0; line-height: 1.22; }
 .familias .familias-titulo { font-size: .76rem; letter-spacing: .09em; }
 .hero .foto, .foto-suelta .foto { aspect-ratio: 3 / 2; background-size: contain; }
-.hero .foto-difuminada, .foto-suelta .foto-difuminada { -webkit-mask-image: none; mask-image: none; }
+
 .hero-texto { position: static; padding: 18px 10px 22px; }
 .foto-bn .foto { filter: none; }
 .carrusel { padding-inline: 3%; }
@@ -395,3 +390,32 @@ body.sobre-cerrado { overflow: hidden; }
 .dedicatoria { text-align: center; }
 .dedicatoria .frase-script { font-size: clamp(28px, 7vw, 43px); line-height: 1.12; }
 .dedicatoria .familias { font-size: 1.25rem; gap: 18px; }
+
+/* Los bordes se funden con el fondo sin desenfocar el centro de las fotos. */
+.hero .foto-difuminada:not(.vacia),
+.foto-suelta .foto-difuminada:not(.vacia),
+.carrusel .foto img {
+  --borde-vertical: linear-gradient(transparent, black 12%, black 88%, transparent);
+  --borde-horizontal: linear-gradient(90deg, transparent, black 5%, black 95%, transparent);
+  -webkit-mask-image: var(--borde-vertical), var(--borde-horizontal);
+  mask-image: var(--borde-vertical), var(--borde-horizontal);
+  mask-composite: intersect;
+  background-color: transparent;
+}
+.portada.rayas {
+  background-image:
+    linear-gradient(var(--beige), transparent 80px, transparent calc(100% - 85px), var(--beige)),
+    repeating-linear-gradient(90deg, var(--burgundy) 0 22px, var(--azul) 26px 46px, var(--burgundy) 50px);
+}
+.fecha-grande {
+  padding-top: 80px;
+  background: linear-gradient(var(--beige), var(--vino) 64px, var(--vino) calc(100% - 80px), var(--beige));
+}
+.album {
+  padding-top: 90px;
+  background: linear-gradient(var(--beige), var(--vino) 76px, var(--vino) calc(100% - 90px), var(--beige));
+}
+.pie {
+  padding-top: 92px;
+  background: linear-gradient(var(--beige), var(--vino) 78px);
+}

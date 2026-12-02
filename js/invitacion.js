@@ -44,12 +44,20 @@
   const sobre = q('#sobre');
   const video = q('#sobre-video');
   video.muted = true; // Safari necesita la propiedad, no solo el atributo
+  const finSobre = 5.2; // El video empieza a aclararse antes del tramo estático.
   let abierto = false;
+  let respaldo;
+  const cortarEnLaApertura = () => {
+    if (video.currentTime >= finSobre) terminar();
+  };
   const terminar = () => {
     if (sobre.classList.contains('sale')) return;
+    clearTimeout(respaldo);
+    video.removeEventListener('timeupdate', cortarEnLaApertura);
+    video.pause();
     sobre.classList.add('sale');
     document.body.classList.remove('sobre-cerrado');
-    setTimeout(() => sobre.remove(), 1200);
+    setTimeout(() => sobre.remove(), 400);
     revisarAparecer();
   };
   if (location.hash) {
@@ -62,9 +70,10 @@
       abierto = true;
       sobre.classList.add('abriendo');
       if (audio) audio.reproducir();
-      video.play().catch(terminar);
+      video.addEventListener('timeupdate', cortarEnLaApertura);
       video.addEventListener('ended', terminar, { once: true });
-      setTimeout(terminar, 11000); // por si el video se traba
+      respaldo = setTimeout(terminar, 6500);
+      video.play().catch(terminar);
     });
   }
 
@@ -119,30 +128,6 @@
     d.href = C.drive;
     d.hidden = false;
   }
-  // ---------- Cortes difuminados entre secciones (3 capas de ola) ----------
-  const OLAS = [
-    'M0 30 C 80 6 170 54 260 26 S 370 10 400 24 V60 H0Z',
-    'M0 38 C 100 12 190 60 290 32 S 380 22 400 30 V60 H0Z',
-    'M0 46 C 110 26 200 64 300 40 S 380 34 400 40 V60 H0Z',
-  ];
-  document.querySelectorAll('[data-ola]').forEach((sec) => {
-    sec.dataset.ola.split(/\s+/).forEach((par) => {
-      const [lado, color] = par.split(':');
-      const svg = document.createElementNS('http://www.w3.org/2000/svg', 'svg');
-      svg.setAttribute('viewBox', '0 0 400 60');
-      svg.setAttribute('preserveAspectRatio', 'none');
-      svg.setAttribute('aria-hidden', 'true');
-      svg.setAttribute('class', `ola ola-${lado} ola-${color}`);
-      OLAS.forEach((d, i) => {
-        const path = document.createElementNS('http://www.w3.org/2000/svg', 'path');
-        path.setAttribute('d', d);
-        path.setAttribute('opacity', ['.3', '.55', '1'][i]);
-        svg.append(path);
-      });
-      sec.append(svg);
-    });
-  });
-
   document.querySelectorAll('[data-dato]').forEach((el) => { if (C[el.dataset.dato]) el.textContent = C[el.dataset.dato]; });
 
   // Agendar en Google Calendar

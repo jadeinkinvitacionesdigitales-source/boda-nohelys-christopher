@@ -19,11 +19,11 @@
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Bodoni+Moda:opsz,wght@6..96,400;6..96,500&family=Cormorant+Garamond:ital,wght@0,400;0,500;1,400&family=Courier+Prime&family=Pinyon+Script&display=swap" rel="stylesheet">
-<link rel="stylesheet" href="css/estilos.css?v=fotos-20261202">
+<link rel="stylesheet" href="css/estilos.css?v=monograma-20261202">
 </head>
 <body class="sobre-cerrado">
 
-<!-- ============ SOBRE DE APERTURA (primeros 10 s del video) ============ -->
+<!-- ============ SOBRE DE APERTURA  ============ -->
 <button class="sobre" id="sobre" type="button" aria-label="Abrir la invitación">
   <video id="sobre-video" src="media/sobre-apertura.mp4" poster="media/sobre-poster.jpg" muted playsinline preload="auto"></video>
   <span class="sobre-texto" id="sobre-texto">
@@ -33,10 +33,6 @@
   </span>
 </button>
 
-<!--
-  CORTES ENTRE SECCIONES: data-ola="arriba:COLOR" o data-ola="abajo:COLOR"
-  dibuja una ola difuminada (3 capas) del color de la sección vecina. Colores: beige, vino, rayas.
--->
 <main id="invitacion">
 
   <!-- ============ FOTO DE LOS NOVIOS ============ -->
@@ -49,7 +45,7 @@
   </section>
 
   <!-- ============ TARJETA DE ENCAJE SOBRE RAYAS ============ -->
-  <section class="portada rayas" id="save-the-date" data-ola="arriba:beige abajo:vino">
+  <section class="portada rayas" id="save-the-date">
     <div class="encaje aparece">
       <div class="encaje-texto">
         <span class="encaje-lazo" aria-hidden="true">♥</span>
@@ -79,7 +75,7 @@
   </section>
 
   <!-- ============ SAVE THE DATE ============ -->
-  <section class="oscura fecha-grande" data-ola="abajo:beige">
+  <section class="oscura fecha-grande">
     <p class="frase-script">¡Llegó nuestro gran día!</p>
     <p class="dia-numero" aria-hidden="true">06</p>
     <p class="dia-mes"><span class="visualmente-oculto">06 </span>de Marzo</p>
@@ -110,7 +106,7 @@
   <!-- ============ ITINERARIO ============ -->
   <section class="seccion" id="itinerario">
     <h2 class="titulo aparece"><span class="caps">Itinerario</span><span class="script">de la Boda</span></h2>
-    <p class="monograma aparece" aria-hidden="true"><span>N</span><span class="amp">&amp;</span><span>C</span></p>
+    <span class="monograma aparece" aria-hidden="true"></span>
 
     <img class="dibujo dibujo-ciudad aparece" src="media/panama.webp" alt="" loading="lazy">
     <p class="lugar-nombre aparece">JW Marriott Panamá</p>
@@ -152,7 +148,7 @@
   </section>
 
   <!-- ============ OBSEQUIOS ============ -->
-  <section class="seccion" id="obsequios" data-ola="abajo:vino">
+  <section class="seccion" id="obsequios">
     <svg class="icono-linea aparece" viewBox="0 0 48 48" aria-hidden="true"><path d="M8 20h32v22H8zM5 13h38v7H5zM24 13v29M24 13c-3-7-12-8-12-2 0 2 3 2 12 2zm0 0c3-7 12-8 12-2 0 2-3 2-12 2z" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linejoin="round"/></svg>
     <h2 class="titulo aparece"><span class="caps">Obsequios</span></h2>
     <p class="texto aparece">Nuestro mejor regalo es tu presencia, pero si tu deseo es tener un detalle con nosotros, puedes elegir alguna de estas opciones:</p>
@@ -161,7 +157,7 @@
   </section>
 
   <!-- ============ ÁLBUM Y FOTOS DE LOS INVITADOS ============ -->
-  <section class="oscura album" id="fotos" data-ola="abajo:beige">
+  <section class="oscura album" id="fotos">
     <h2 class="titulo titulo-claro aparece"><span class="caps">Álbum</span><span class="script">de los Novios</span></h2>
     <div class="carrusel" id="carrusel" tabindex="0" aria-label="Fotos de los novios"></div>
     <div class="carrusel-puntos" id="carrusel-puntos" aria-hidden="true"></div>
@@ -217,13 +213,13 @@
     <button class="boton aparece" type="button" data-abrir="modal-rsvp">Confirma aquí <span aria-hidden="true">›</span></button>
   </section>
 
-  <section class="foto-suelta foto-bn" data-ola="abajo:vino">
+  <section class="foto-suelta foto-bn">
     <div class="foto foto-difuminada" data-foto="final"></div>
   </section>
 
   <!-- ============ PIE ============ -->
   <footer class="oscura pie">
-    <p class="monograma monograma-claro" aria-hidden="true"><span>N</span><span class="amp">&amp;</span><span>C</span></p>
+    <span class="monograma monograma-claro" aria-hidden="true"></span>
     <p class="gracias-script">Será un día para celebrar el amor</p>
     <nav aria-label="Secciones">
       <a href="#save-the-date">Save the date</a>
@@ -279,6 +275,6 @@
 </dialog>
 
 <script src="config.js?v=fotos-20261202"></script>
-<script src="js/invitacion.js?v=fotos-20261202"></script>
+<script src="js/invitacion.js?v=monograma-20261202"></script>
 </body>
 </html>
