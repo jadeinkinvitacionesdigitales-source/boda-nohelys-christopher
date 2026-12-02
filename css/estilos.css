@@ -372,3 +372,26 @@ body.sobre-cerrado { overflow: hidden; }
 .form-cancion .boton { margin-top: 10px; }
 .boton svg { width: 18px; height: 18px; }
 .aviso-form { font-size: 17px; font-style: italic; color: var(--burgundy); text-align: center; }
+
+/* Retratos completos y dedicatoria familiar */
+.familias { display: grid; gap: 12px; margin: 14px auto 20px; }
+.familias p { margin: 3px 0; line-height: 1.22; }
+.familias .familias-titulo { font-size: .76rem; letter-spacing: .09em; }
+.hero .foto, .foto-suelta .foto { aspect-ratio: 3 / 2; background-size: contain; }
+.hero .foto-difuminada, .foto-suelta .foto-difuminada { -webkit-mask-image: none; mask-image: none; }
+.hero-texto { position: static; padding: 18px 10px 22px; }
+.foto-bn .foto { filter: none; }
+.carrusel { padding-inline: 3%; }
+.carrusel .foto {
+  flex-basis: 100%;
+  aspect-ratio: auto;
+  align-self: center;
+  min-width: 0;
+  border-radius: 6px;
+  background-color: var(--vino);
+}
+.carrusel .foto.vacia { aspect-ratio: 3 / 2; }
+.carrusel .foto img { display: block; width: 100%; height: auto; max-height: 70svh; object-fit: contain; }
+.dedicatoria { text-align: center; }
+.dedicatoria .frase-script { font-size: clamp(28px, 7vw, 43px); line-height: 1.12; }
+.dedicatoria .familias { font-size: 1.25rem; gap: 18px; }

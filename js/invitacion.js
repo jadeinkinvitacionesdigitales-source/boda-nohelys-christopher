@@ -88,7 +88,19 @@
     el.className = 'foto';
     el.setAttribute('role', 'img');
     el.setAttribute('aria-label', 'Foto ' + (i + 1) + ' de los novios');
-    ponerFoto(el, src);
+    if (src) {
+      const [ruta] = src.split('|').map((texto) => texto.trim());
+      const imagen = document.createElement('img');
+      imagen.src = ruta;
+      imagen.alt = el.getAttribute('aria-label');
+      imagen.loading = 'lazy';
+      imagen.decoding = 'async';
+      el.removeAttribute('role');
+      el.removeAttribute('aria-label');
+      el.append(imagen);
+    } else {
+      ponerFoto(el, src);
+    }
     carrusel.append(el);
     puntos.append(document.createElement('span'));
   });
