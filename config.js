@@ -19,7 +19,7 @@ window.BODA = {
 
   // Carpeta de Google Drive para que los invitados suban sus fotos
   // (compartida como "Cualquier persona con el enlace — Editor"). Vacío = el botón no se muestra.
-  drive: '',
+  drive: 'https://drive.google.com/drive/folders/160iRaxCryhGuXSO_RYPb7LQXwaXSG_kZ?usp=sharing',
 
   // Canción: pon el archivo en media/ (ej. 'media/nobody-gets-me.mp3'). Vacío = sin música.
   cancion: 'media/cancion.mp3', // Nobody Gets Me (SZA cover) · Queen Charlotte, ya recortada desde el minuto 0:40

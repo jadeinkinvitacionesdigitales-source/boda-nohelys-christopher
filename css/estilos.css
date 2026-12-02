@@ -80,18 +80,18 @@ body.sobre-cerrado { overflow: hidden; }
 
 /* ---------- Tarjeta de encaje sobre rayas ---------- */
 .rayas { background: repeating-linear-gradient(90deg, var(--burgundy) 0 24px, var(--azul) 24px 48px); }
-.portada { position: relative; padding: 96px 22px 110px; display: flex; justify-content: center; }
+.portada { position: relative; padding: 68px 10px 84px; display: flex; justify-content: center; }
 .encaje {
   container-type: inline-size;
   position: relative;
-  width: 100%; max-width: 400px; margin: 0 auto;
+  width: 100%; max-width: 450px; margin: 0 auto;
   aspect-ratio: 700 / 1000;
   background: url("../media/encaje.webp") center / 100% 100% no-repeat;
   filter: drop-shadow(0 10px 18px rgba(73, 11, 26, .35));
   text-align: center;
 }
 .encaje-texto {
-  position: absolute; inset: 17% 17% 19%;
+  position: absolute; inset: 15% 15% 18%;
   display: flex; flex-direction: column; align-items: center; justify-content: center;
 }
 .encaje-lazo { display: block; color: var(--azul); font-size: 7cqw; line-height: 1; margin-bottom: 2.5cqw; }
@@ -102,14 +102,15 @@ body.sobre-cerrado { overflow: hidden; }
   font-size: 8.6cqw; line-height: 1.05; letter-spacing: .02em; color: var(--burgundy);
 }
 .nombres-script {
-  margin: 4cqw 0 1cqw;
+  margin: 3cqw 0 1cqw;
   font-family: var(--f-script); font-weight: 400;
   font-size: 11.5cqw; line-height: 1.12;
   display: flex; flex-direction: column; align-items: center;
 }
 .nombres-script .y { font-family: var(--f-caps); font-style: italic; font-size: .42em; color: var(--azul); margin: -1cqw 0; }
 .puntos { color: var(--azul); letter-spacing: .14em; margin: 2.5cqw 0 3cqw; font-size: 3.4cqw; }
-.fecha-corta { margin-top: 4cqw; font-family: var(--f-caps); font-size: 5.6cqw; letter-spacing: .2em; }
+.encaje .convite { margin: 2cqw 0 0; line-height: 1.35; }
+.fecha-corta { margin-top: 1.5cqw; font-family: var(--f-caps); font-size: 5.6cqw; letter-spacing: .2em; }
 
 /* Tarjeta con esquinas recortadas (aviso para papás) */
 .tarjeta {
@@ -380,7 +381,17 @@ body.sobre-cerrado { overflow: hidden; }
 .carrusel .foto.vacia { aspect-ratio: 3 / 2; }
 .carrusel .foto img { display: block; width: 100%; height: auto; max-height: 70svh; object-fit: contain; }
 .dedicatoria { text-align: center; }
-.dedicatoria .frase-script { font-size: clamp(28px, 7vw, 43px); line-height: 1.12; }
+.bendicion-titulo, .gran-dia-titulo {
+  font-family: var(--f-caps);
+  font-weight: 400;
+  font-size: clamp(23px, 6vw, 33px);
+  line-height: 1.18;
+  text-transform: uppercase;
+  margin: 0 auto 24px;
+  max-width: 350px;
+}
+.bendicion-titulo { color: var(--vino); }
+.gran-dia-titulo { color: var(--azul); }
 .dedicatoria .familias { font-size: 1.25rem; gap: 18px; }
 
 .hero .foto-difuminada:not(.vacia) {
@@ -405,3 +416,8 @@ body.sobre-cerrado { overflow: hidden; }
   padding-top: 92px;
   background: linear-gradient(var(--beige), var(--vino) 78px);
 }
+
+.galeria .boton { margin-top: 18px; }
+.galeria-qr { margin: 22px auto 0; text-align: center; }
+.galeria-qr img { display: block; width: min(192px, 72%); height: auto; margin: 0 auto; border-radius: 6px; }
+.galeria-qr figcaption { margin-top: 10px; color: var(--beige); font-size: 1rem; }
