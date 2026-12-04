@@ -88,40 +88,28 @@
   };
   document.querySelectorAll('[data-foto]').forEach((el) => ponerFoto(el, fotos[el.dataset.foto]));
 
-  // Álbum: carrusel con puntos
-  const carrusel = q('#carrusel');
-  const puntos = q('#carrusel-puntos');
+  // Álbum: fotos verticales una debajo de otra, en grande
+  const albumFotos = q('#album-fotos');
   const album = (fotos.album && fotos.album.length ? fotos.album : ['', '', '']);
   album.forEach((src, i) => {
-    const el = document.createElement('div');
-    el.className = 'foto';
-    el.setAttribute('role', 'img');
-    el.setAttribute('aria-label', 'Foto ' + (i + 1) + ' de los novios');
-    if (src) {
-      const [ruta] = src.split('|').map((texto) => texto.trim());
+    const el = document.createElement('figure');
+    el.className = 'foto aparece';
+    const [ruta] = String(src || '').split('|').map((texto) => texto.trim());
+    if (ruta) {
       const imagen = document.createElement('img');
       imagen.src = ruta;
-      imagen.alt = el.getAttribute('aria-label');
+      imagen.alt = 'Foto ' + (i + 1) + ' de los novios';
       imagen.loading = 'lazy';
       imagen.decoding = 'async';
-      el.removeAttribute('role');
-      el.removeAttribute('aria-label');
       el.append(imagen);
     } else {
-      ponerFoto(el, src);
+      el.classList.add('vacia');
     }
-    carrusel.append(el);
-    puntos.append(document.createElement('span'));
+    albumFotos.append(el);
   });
-  const marcarPunto = () => {
-    const ancho = carrusel.firstElementChild ? carrusel.firstElementChild.offsetWidth + 14 : 1;
-    const i = Math.round(carrusel.scrollLeft / ancho);
-    [...puntos.children].forEach((p, j) => p.classList.toggle('activo', j === i));
-  };
-  carrusel.addEventListener('scroll', marcarPunto, { passive: true });
-  marcarPunto();
 
   // ---------- Enlaces ----------
+  q('#ver-ceremonia').href = C.mapaCeremonia || ('https://www.google.com/maps/search/?api=1&query=' + encodeURIComponent(C.ceremonia || ''));
   q('#ver-ubicacion').href = C.mapa || ('https://www.google.com/maps/search/?api=1&query=' + encodeURIComponent(C.lugar || ''));
   if (C.drive && /^https:\/\//.test(C.drive)) {
     const d = q('#btn-drive');
@@ -138,7 +126,7 @@
     q('#agendar').href = 'https://calendar.google.com/calendar/render?action=TEMPLATE' +
       '&text=' + encodeURIComponent('Boda de Nohelys & Christopher') +
       '&dates=' + utc(inicio) + '/' + utc(fin) +
-      '&location=' + encodeURIComponent(C.lugar || '') +
+      '&location=' + encodeURIComponent(C.ceremonia || C.lugar || '') +
       '&details=' + encodeURIComponent(location.href.split(/[?#]/)[0]);
   }
 

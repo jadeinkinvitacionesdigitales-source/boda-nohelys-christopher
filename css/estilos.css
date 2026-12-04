@@ -190,6 +190,10 @@ body.sobre-cerrado { overflow: hidden; }
 .dibujo-pareja { width: 170px; margin: 4px auto 22px; }
 .icono-linea { display: block; width: 54px; height: 54px; margin: 0 auto 16px; color: var(--burgundy); }
 .icono-claro { color: var(--azul); }
+.lugar-bloque { margin-top: 34px; }
+.lugar-bloque + .lugar-bloque { margin-top: 46px; padding-top: 40px; border-top: 1px solid rgba(21, 52, 84, .2); }
+.lugar-tipo { font-family: var(--f-script); font-size: clamp(34px, 9vw, 42px); line-height: 1.2; color: var(--burgundy); }
+.lugar-hora { margin-top: 8px; font-family: var(--f-caps); font-size: 18px; letter-spacing: .14em; }
 .lugar-nombre { margin-top: 4px; font-family: var(--f-caps); font-size: 22px; text-transform: uppercase; letter-spacing: .06em; }
 
 /* Itinerario: línea vertical con corazones */
@@ -220,18 +224,13 @@ body.sobre-cerrado { overflow: hidden; }
 .linea-titulo::before, .linea-titulo::after { content: ""; flex: 1; border-top: 1px solid var(--burgundy); opacity: .6; }
 .gracias-script { margin-top: 34px; font-family: var(--f-script); font-size: clamp(36px, 10vw, 44px); line-height: 1.2; }
 
-/* Álbum (carrusel) y galería de invitados */
+/* Álbum: fotos verticales una debajo de otra y galería de invitados */
 .album { padding: 70px 0 130px; }
-.carrusel {
-  display: flex; gap: 14px; overflow-x: auto; scroll-snap-type: x mandatory;
-  padding: 8px 11% 6px; scrollbar-width: none;
-}
-.carrusel::-webkit-scrollbar { display: none; }
-.carrusel .foto { flex: 0 0 78%; aspect-ratio: 3 / 4; scroll-snap-align: center; border-radius: 160px 160px 0 0; overflow: hidden; }
-.carrusel .foto.vacia::after { color: var(--vino); }
-.carrusel-puntos { display: flex; justify-content: center; gap: 8px; margin-top: 16px; }
-.carrusel-puntos span { width: 7px; height: 7px; border-radius: 50%; background: rgba(243, 236, 224, .35); transition: background .3s; }
-.carrusel-puntos span.activo { background: var(--beige); }
+.album-fotos { display: grid; gap: 22px; width: min(560px, 92%); margin: 8px auto 0; }
+.album-fotos .foto { margin: 0; aspect-ratio: auto; background: none; overflow: hidden; border-radius: 180px 180px 6px 6px; box-shadow: 0 14px 34px rgba(0, 0, 0, .28); }
+.album-fotos .foto:nth-child(even) { border-radius: 6px; }
+.album-fotos .foto img { display: block; width: 100%; height: auto; }
+.album-fotos .foto.vacia { aspect-ratio: 2 / 3; background: var(--azul-claro); }
 .galeria { margin: 70px 26px 0; padding-top: 50px; border-top: 1px solid rgba(162, 192, 221, .35); }
 .album .texto { color: var(--beige); }
 
@@ -369,17 +368,6 @@ body.sobre-cerrado { overflow: hidden; }
 
 .hero-texto { position: static; padding: 18px 10px 22px; }
 .foto-bn .foto { filter: none; }
-.carrusel { padding-inline: 3%; }
-.carrusel .foto {
-  flex-basis: 100%;
-  aspect-ratio: auto;
-  align-self: center;
-  min-width: 0;
-  border-radius: 6px;
-  background-color: var(--vino);
-}
-.carrusel .foto.vacia { aspect-ratio: 3 / 2; }
-.carrusel .foto img { display: block; width: 100%; height: auto; max-height: 70svh; object-fit: contain; }
 .dedicatoria { text-align: center; }
 .bendicion-titulo, .gran-dia-titulo {
   font-family: var(--f-caps);

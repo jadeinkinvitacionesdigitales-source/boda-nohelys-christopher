@@ -4,11 +4,15 @@
 // ============================================================
 window.BODA = {
   nombre: 'Nohelys & Christopher',
-  // Fecha y hora de la boda (hora de Panamá, -05:00). OJO: la hora 6:00 p. m. es provisional, falta confirmarla.
-  fecha: '2027-03-06T18:00:00-05:00',
+  // Fecha y hora de la ceremonia (hora de Panamá, -05:00). Confirmada por la novia: 7:00 p. m. en la iglesia.
+  fecha: '2027-03-06T19:00:00-05:00',
   fin: '2027-03-07T01:00:00-05:00',
   fechaTexto: 'Sábado 6 de marzo de 2027',
-  hora: '6:00 p. m.',
+  hora: '7:00 p. m.',
+  // Ceremonia religiosa
+  ceremonia: 'Parroquia San Mateo · Templo de la Divina Misericordia',
+  mapaCeremonia: 'https://www.google.com/maps/search/?api=1&query=Parroquia+San+Mateo+Templo+de+la+Divina+Misericordia+Panama',
+  // Recepción
   lugar: 'JW Marriott Panamá, Salón Vista Pacific, piso 66',
   mapa: 'https://www.google.com/maps/search/?api=1&query=JW+Marriott+Panama',
   rsvpLimite: '15 de enero de 2027',
@@ -32,17 +36,13 @@ window.BODA = {
     dressCode: 'media/fotos/A7V06586.webp',
     obsequios: 'media/fotos/A7V06615.webp',
     final: 'media/fotos/A7V06850.webp',
+    // Álbum: fotos verticales, una debajo de otra y en grande (lo pidió el novio)
     album: [
-      'media/fotos/A7V06513.webp',
       'media/fotos/A7V07156.webp',
-      'media/fotos/A7V06586.webp',
-      'media/fotos/A7V06615.webp',
-      'media/fotos/A7V06766.webp',
-      'media/fotos/A7V06850.webp',
-      'media/fotos/A7V06714.webp',
-      'media/fotos/A7V07135.webp',
-      'media/fotos/A7V06960.webp',
+      'media/fotos/A7V06754.webp',
       'media/fotos/A7V06859.webp',
+      'media/fotos/A7V06756.webp',
+      'media/fotos/A7V06818.webp',
     ],
   },
 };

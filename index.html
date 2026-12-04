@@ -89,28 +89,26 @@
     <a class="boton boton-claro" id="agendar" href="#" target="_blank" rel="noopener">Agendar la fecha <span aria-hidden="true">›</span></a>
   </section>
 
-  <!-- ============ PASE PERSONAL (solo con ?n=Nombre&p=2 en el enlace) ============ -->
-  <section class="seccion pase-sec" id="pase" hidden>
-    <div class="pase aparece">
-      <p class="mono">Este pase es para</p>
-      <p class="pase-nombre" id="pase-nombre"></p>
-      <div class="pase-puestos" id="pase-puestos">
-        <span class="pase-num" id="pase-num"></span>
-        <span class="mono" id="pase-lbl">puestos</span>
-      </div>
-      <p class="texto" id="pase-texto"></p>
-    </div>
-  </section>
-
   <!-- ============ ITINERARIO ============ -->
   <section class="seccion" id="itinerario">
     <h2 class="titulo aparece"><span class="caps">Itinerario</span><span class="script">de la Boda</span></h2>
     <span class="monograma aparece" aria-hidden="true"></span>
 
-    <img class="dibujo dibujo-ciudad aparece" src="media/panama.webp" alt="" loading="lazy">
-    <p class="lugar-nombre aparece">JW Marriott Panamá</p>
-    <p class="mono aparece">Salón Vista Pacific · Piso 66</p>
-    <a class="boton aparece" id="ver-ubicacion" href="#" target="_blank" rel="noopener">Ver ubicación <span aria-hidden="true">›</span></a>
+    <div class="lugar-bloque">
+      <p class="lugar-tipo aparece">Ceremonia religiosa</p>
+      <p class="lugar-nombre aparece">Parroquia San Mateo</p>
+      <p class="mono aparece">Templo de la Divina Misericordia</p>
+      <p class="lugar-hora aparece" data-dato="hora">7:00 p. m.</p>
+      <a class="boton aparece" id="ver-ceremonia" href="#" target="_blank" rel="noopener">Ver ubicación <span aria-hidden="true">›</span></a>
+    </div>
+
+    <div class="lugar-bloque">
+      <p class="lugar-tipo aparece">Recepción</p>
+      <img class="dibujo dibujo-ciudad aparece" src="media/panama.webp" alt="" loading="lazy">
+      <p class="lugar-nombre aparece">JW Marriott Panamá</p>
+      <p class="mono aparece">Salón Vista Pacific · Piso 66</p>
+      <a class="boton aparece" id="ver-ubicacion" href="#" target="_blank" rel="noopener">Ver ubicación <span aria-hidden="true">›</span></a>
+    </div>
 
     <ol class="linea-tiempo aparece">
       <li><span class="icono" aria-hidden="true">♥</span><span class="evento-script">Ceremonia</span></li>
@@ -158,8 +156,7 @@
   <!-- ============ ÁLBUM Y FOTOS DE LOS INVITADOS ============ -->
   <section class="oscura album" id="fotos">
     <h2 class="titulo titulo-claro aparece"><span class="caps">Álbum</span><span class="script">de los Novios</span></h2>
-    <div class="carrusel" id="carrusel" tabindex="0" aria-label="Fotos de los novios"></div>
-    <div class="carrusel-puntos" id="carrusel-puntos" aria-hidden="true"></div>
+    <div class="album-fotos" id="album-fotos"></div>
 
     <div class="galeria aparece">
       <svg class="icono-linea icono-claro" viewBox="0 0 48 48" aria-hidden="true"><path d="M6 15h9l3-5h12l3 5h9v24H6z" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linejoin="round"/><circle cx="24" cy="26" r="7.5" fill="none" stroke="currentColor" stroke-width="1.6"/></svg>
@@ -204,6 +201,19 @@
         <li>Parejas del mismo sexo</li>
       </ul>
       <p class="texto">Si decides que tu pequeño no nos acompañe, por favor avísanos con tiempo, ya que contamos con su puesto.</p>
+    </div>
+  </section>
+
+  <!-- ============ PASE PERSONAL (solo con ?n=Nombre&p=2 en el enlace) ============ -->
+  <section class="seccion pase-sec" id="pase" hidden>
+    <div class="pase aparece">
+      <p class="mono">Este pase es para</p>
+      <p class="pase-nombre" id="pase-nombre"></p>
+      <div class="pase-puestos" id="pase-puestos">
+        <span class="pase-num" id="pase-num"></span>
+        <span class="mono" id="pase-lbl">puestos</span>
+      </div>
+      <p class="texto" id="pase-texto"></p>
     </div>
   </section>
 
