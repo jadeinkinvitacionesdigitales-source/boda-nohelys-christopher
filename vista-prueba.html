@@ -20,12 +20,23 @@
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Bodoni+Moda:opsz,wght@6..96,400;6..96,500&family=Cormorant+Garamond:ital,wght@0,400;0,500;1,400&family=Courier+Prime&family=Pinyon+Script&display=swap" rel="stylesheet">
 <link rel="stylesheet" href="css/estilos.css?v=iglesia-20261204">
-<style>.sobre{background:#faf7ed;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:22px}.sobre .portada-retrato{width:min(74vw,330px);max-height:54vh;object-fit:contain;mix-blend-mode:multiply}.sobre .sobre-texto{position:static;color:#626744;gap:12px}.sobre .sobre-nombres{font-family:"Bodoni Moda",serif;font-size:clamp(24px,6vw,40px);text-shadow:none}.sobre .sobre-toca{animation:none;border-color:#626744;background:transparent}.cronograma-nuevo{position:relative;max-width:380px;margin:25px auto;background:#faf7ed;aspect-ratio:320/500;color:#626744}.champan{position:absolute;inset:0;width:100%;height:100%}.cronograma-nuevo ol{position:absolute;inset:20% 4% 16%;display:flex;flex-direction:column;justify-content:space-around;list-style:none;padding:0;margin:0}.cronograma-nuevo li{width:43%;font-family:"Cormorant Garamond",serif;font-size:clamp(17px,5vw,23px);text-align:right}.cronograma-nuevo li:nth-child(even){align-self:flex-end;text-align:left}.cronograma-nuevo small{display:block;font-size:14px}</style></head>
+<style>.sobre{background:#faf7ed;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:22px}.sobre .portada-retrato{width:min(74vw,330px);max-height:54vh;object-fit:contain;mix-blend-mode:multiply}.sobre .sobre-texto{position:static;color:#626744;gap:12px}.sobre .sobre-nombres{font-family:"Bodoni Moda",serif;font-size:clamp(24px,6vw,40px);text-shadow:none}.sobre .sobre-toca{animation:none;border-color:#626744;background:transparent}.cronograma-nuevo{position:relative;max-width:380px;margin:25px auto;background:#faf7ed;aspect-ratio:320/500;color:#626744}.champan{position:absolute;inset:0;width:100%;height:100%}.cronograma-nuevo ol{position:absolute;inset:20% 4% 16%;display:flex;flex-direction:column;justify-content:space-around;list-style:none;padding:0;margin:0}.cronograma-nuevo li{width:43%;font-family:"Cormorant Garamond",serif;font-size:clamp(17px,5vw,23px);text-align:right}.cronograma-nuevo li:nth-child(even){align-self:flex-end;text-align:left}.cronograma-nuevo small{display:block;font-size:14px}</style><style>
+:root{--ancho:100%;--beige:#f3eee3;--beige-2:#e8e4d6;--azul:#a2c0dd;--azul-claro:#d7e3ed}
+#invitacion{width:100%;max-width:none;box-shadow:none}body{background:var(--beige)}
+.portada.rayas{background:repeating-linear-gradient(90deg,#a2c0dd 0 25px,#f3eee3 25px 50px);padding:clamp(35px,7vw,95px) 10px}
+.tarjeta-padres{width:min(100%,740px);background:var(--beige);border:2px solid var(--vino);border-radius:30% 30% 25% 25% / 9% 9% 9% 9%;padding:7px;box-shadow:0 6px 20px #0001}
+.borde-padres{position:relative;border:1px dashed var(--vino);border-radius:inherit;padding:clamp(30px,6vw,65px) 12px;text-align:center}
+.adorno{position:absolute;top:-26px;left:50%;transform:translateX(-50%);font-size:45px;background:var(--beige);line-height:1;color:var(--vino)}.adorno.abajo{top:auto;bottom:-24px}
+.corazon-padres{color:var(--burgundy);font-size:32px;margin:6px 0 22px}.tarjeta-padres h2{font-family:var(--f-caps);font-size:clamp(22px,4vw,36px);font-weight:400;text-transform:uppercase;line-height:1.2;margin:0 12px 30px}.padres-columnas{display:grid;grid-template-columns:1fr 1fr;gap:12px}.padres-columnas>div+div{border-left:1px solid #a99d8d;padding-left:12px}.padres-columnas h3{font-weight:500;text-transform:uppercase;font-size:clamp(14px,2vw,22px);margin:0 0 15px}.padres-columnas p{font-size:clamp(15px,2vw,22px);line-height:1.4}.padres-columnas span{display:block;margin:6px}.padres-columnas em{font-size:.8em}.puntos-padres{color:#a2a2a0;letter-spacing:.15em;margin:22px 0}.tarjeta-padres .nombres-script{font-size:clamp(50px,8vw,96px);line-height:1.05}.tarjeta-padres .convite{text-transform:uppercase;margin:25px 0;font-size:clamp(15px,2vw,22px)}
+.foto-dia{position:relative;width:100%;height:clamp(480px,75vw,850px);overflow:hidden;background:var(--vino)}.foto-dia img{height:100%;width:100%;object-fit:cover;object-position:center;filter:brightness(.74)}.foto-dia h2{position:absolute;top:57%;left:0;width:100%;text-align:center;color:var(--beige);font-family:var(--f-script);font-size:clamp(40px,6vw,88px);font-weight:400;padding:0 10px}.foto-dia svg,.curva-foto{position:absolute;bottom:-1px;left:0;width:100%;height:clamp(45px,10vw,120px);display:block}.foto-suelta{position:relative;overflow:hidden}
+.carrusel-nc{position:relative;max-width:1200px;margin:0 auto;width:100%;overflow:hidden}.carrusel-nc .album-fotos{display:flex!important;gap:0!important;flex-direction:row!important;overflow:hidden!important;scroll-snap-type:x mandatory;scroll-behavior:smooth;margin:0!important;padding:0!important}.carrusel-nc .album-fotos figure{flex:0 0 100%;width:100%;margin:0!important;min-width:0;height:clamp(450px,150vw,720px);border-radius:55px;overflow:hidden;aspect-ratio:auto!important;scroll-snap-align:start;background:#24171b}.carrusel-nc .album-fotos img{height:100%;width:100%;object-fit:contain;display:block}.prev-nc,.next-nc{position:absolute;top:50%;transform:translateY(-50%);background:#0004;color:white;border:0;border-radius:50%;width:44px;height:44px;font-size:38px;line-height:1;cursor:pointer;z-index:2}.prev-nc{left:12px}.next-nc{right:12px}.dots-nc{display:flex;justify-content:center;flex-wrap:wrap;gap:9px;margin:20px auto 0}.dots-nc button{border:0;width:9px;height:9px;border-radius:50%;background:#f3eee3;opacity:.45;padding:0;cursor:pointer}.dots-nc button.activo{opacity:1}.recuerdos-nc{padding:35px 18px 80px;text-align:center}.recuerdos-nc .galeria{max-width:800px;margin:auto;border:0}.foto-recuerdo{display:block;width:min(100%,620px);max-height:700px;object-fit:cover;border-radius:48% 48% 0 0 / 20% 20% 0 0;margin:24px auto}.portada-marco{border:1px solid #656849;border-radius:50%;width:220px;height:300px;display:grid;place-items:center}.portada-marco .monograma{width:160px;height:210px}
+@media(min-width:760px){.hero .foto{aspect-ratio:unset;height:90vh}.hero-nombres{font-size:clamp(60px,8vw,110px)}.seccion{padding-left:max(35px,calc((100vw - 900px)/2));padding-right:max(35px,calc((100vw - 900px)/2))}.foto-suelta .foto{height:min(78vh,850px);aspect-ratio:unset}.album{padding-left:4vw;padding-right:4vw}.carrusel-nc .album-fotos figure{flex-basis:33.333%;height:min(68vh,650px);border:8px solid var(--vino);border-radius:48px}.cronograma-nuevo{max-width:500px}.fecha-grande{padding-top:50px}}
+</style></head>
 <body class="sobre-cerrado">
 
 <!-- ============ SOBRE DE APERTURA  ============ -->
 <button class="sobre" id="sobre" type="button" aria-label="Abrir la invitación">
-  <img class="portada-retrato" src="media/pareja.webp" alt="Ilustración de los novios">
+  <div class="portada-marco"><span class="monograma" aria-hidden="true"></span></div>
   <span class="sobre-texto" id="sobre-texto">
     <span class="sobre-ante">Nuestra boda</span>
     <span class="sobre-nombres">Nohelys &amp; Christopher</span>
@@ -45,37 +56,11 @@
   </section>
 
   <!-- ============ TARJETA DE ENCAJE SOBRE RAYAS ============ -->
-  <section class="portada rayas" id="save-the-date">
-    <div class="encaje aparece">
-      <div class="encaje-texto">
-        <span class="encaje-lazo" aria-hidden="true">♥</span>
-        <p class="mono">Junto a nuestras familias</p>
-        <p class="titulo-caps">Invitación<br>de boda</p>
-        <h1 class="nombres-script">Nohelys<span class="y">&amp;</span>Christopher</h1>
-        <p class="mono convite">Los invitamos a celebrar nuestra boda</p>
-        <p class="fecha-corta">06 · 03 · 2027</p>
-      </div>
-    </div>
-  </section>
-
-  <section class="seccion dedicatoria" aria-labelledby="bendicion">
-    <h2 id="bendicion" class="bendicion-titulo">Con el amor y la bendición de nuestros padres</h2>
-        <div class="familias">
-          <div>
-            <p class="mono familias-titulo">Padres de la novia</p>
-            <p>Annette del Carmen Requenez</p>
-            <p><em>Con el recuerdo eterno de</em><br>Noel González Ríos</p>
-          </div>
-          <div>
-            <p class="mono familias-titulo">Padres del novio</p>
-            <p>María Elena Beitia<br>Alonso Arauz Cano</p>
-          </div>
-        </div>
-  </section>
+  <section class="portada rayas" id="save-the-date"><div class="tarjeta-padres"><div class="borde-padres"><span class="adorno">୨୧</span><p class="corazon-padres">♥</p><h2>Con la bendición de nuestros padres</h2><div class="padres-columnas"><div><h3>Padres de la novia</h3><p>Annette del Carmen Requenez</p><span>&amp;</span><p><em>Con el recuerdo eterno de</em><br>Noel González Ríos</p></div><div><h3>Padres del novio</h3><p>María Elena Beitia</p><span>&amp;</span><p>Alonso Arauz Cano</p></div></div><p class="puntos-padres">• • • • • • • • •</p><h1 class="nombres-script">Nohelys<span class="y">&amp;</span>Christopher</h1><p class="convite">Los invitamos a celebrar nuestra boda.</p><p class="puntos-padres">• • • • •</p><span class="adorno abajo">୨୧</span></div></div></section><section class="foto-dia"><img src="media/fotos/A7V06513.webp" alt="Los novios" loading="lazy"><h2>¡Llegó nuestro gran día!</h2><svg viewBox="0 0 1000 110" preserveAspectRatio="none" aria-hidden="true"><path d="M0 10 Q250 150 550 80 T1000 20 V110 H0Z" fill="var(--vino)"/></svg></section>
 
   <!-- ============ SAVE THE DATE ============ -->
   <section class="oscura fecha-grande">
-    <h2 class="gran-dia-titulo">¡Llegó nuestro gran día!</h2>
+    
     <p class="dia-numero" aria-hidden="true">06</p>
     <p class="dia-mes"><span class="visualmente-oculto">06 </span>de Marzo</p>
     <p class="anio mono">Sábado · 2027</p>
@@ -114,7 +99,7 @@
   </section>
 
   <section class="foto-suelta">
-    <div class="foto" data-foto="dressCode"></div>
+    <div class="foto" data-foto="dressCode"></div><svg class="curva-foto" viewBox="0 0 1000 100" preserveAspectRatio="none" aria-hidden="true"><path d="M0 25Q300 150 650 55T1000 10V100H0Z" fill="var(--beige)"/></svg>
   </section>
 
   <!-- ============ DRESS CODE ============ -->
@@ -135,7 +120,7 @@
   </section>
 
   <section class="foto-suelta">
-    <div class="foto" data-foto="obsequios"></div>
+    <div class="foto" data-foto="obsequios"></div><svg class="curva-foto" viewBox="0 0 1000 100" preserveAspectRatio="none" aria-hidden="true"><path d="M0 25Q300 150 650 55T1000 10V100H0Z" fill="var(--beige)"/></svg>
   </section>
 
   <!-- ============ OBSEQUIOS ============ -->
@@ -150,12 +135,12 @@
   <!-- ============ ÁLBUM Y FOTOS DE LOS INVITADOS ============ -->
   <section class="oscura album" id="fotos">
     <h2 class="titulo titulo-claro aparece"><span class="caps">Álbum</span><span class="script">de los Novios</span></h2>
-    <div class="album-fotos" id="album-fotos"></div>
+    <div class="carrusel-nc"><div class="album-fotos" id="album-fotos"></div><button class="prev-nc" type="button" aria-label="Foto anterior">‹</button><button class="next-nc" type="button" aria-label="Foto siguiente">›</button></div><div class="dots-nc" aria-label="Seleccionar fotografía"></div>
 
-    <div class="galeria aparece">
+    </section><section class="oscura recuerdos-nc"><div class="galeria aparece">
       <svg class="icono-linea icono-claro" viewBox="0 0 48 48" aria-hidden="true"><path d="M6 15h9l3-5h12l3 5h9v24H6z" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linejoin="round"/><circle cx="24" cy="26" r="7.5" fill="none" stroke="currentColor" stroke-width="1.6"/></svg>
-      <h2 class="titulo titulo-claro"><span class="caps">Nuestra</span><span class="script">galería</span></h2>
-      <p class="texto">Nos encantaría ver nuestra boda a través de tus ojos. ¡Sube tus mejores fotos!</p>
+      <h2 class="titulo titulo-claro"><span class="caps">Tesoro</span><span class="script">de Recuerdos</span></h2>
+      <img class="foto-recuerdo" src="media/fotos/A7V07156.webp" alt="Los novios con el caballo blanco en el agua" loading="lazy"><p class="texto">Hemos creado un espacio para reunir todos los recuerdos. Escanea el código o haz clic para subir tus fotos de nuestro día inolvidable.</p>
       <a class="boton boton-claro" id="btn-drive" href="https://drive.google.com/drive/folders/160iRaxCryhGuXSO_RYPb7LQXwaXSG_kZ?usp=sharing" target="_blank" rel="noopener">
         <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 16V4m0 0-5 5m5-5 5 5M4 16v3a1 1 0 0 0 1 1h14a1 1 0 0 0 1-1v-3" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg>
         Subir mis fotos
@@ -281,7 +266,7 @@
   </form>
 </dialog>
 
-<script src="config.js?v=iglesia-20261204"></script>
+<script src="config.js?v=iglesia-20261204"></script><script>window.BODA.fotos.dressCode="media/fotos/A7V06714.webp";window.BODA.fotos.obsequios="media/fotos/A7V06586.webp";window.BODA.fotos.final="media/fotos/A7V07135.webp";window.BODA.fotos.album=["A7V06513","A7V06586","A7V06615","A7V06714","A7V06754","A7V06756","A7V06766","A7V06818","A7V06850","A7V06859","A7V06960","A7V07135","A7V07156"].map(x=>"media/fotos/"+x+".webp");</script>
 <script>// Invitación Nohelys & Christopher: sobre, cuenta regresiva, fotos, música, galería, RSVP por WhatsApp.
 (function () {
   const C = window.BODA || {};
@@ -520,5 +505,5 @@
   if (!document.getElementById('sobre')) revisarAparecer();
 })();
 </script>
-</body>
+<script>(function(){const track=document.querySelector('#album-fotos'),dots=document.querySelector('.dots-nc');if(!track||!dots)return;const items=[...track.children];let index=0;function go(i){index=(i+items.length)%items.length;track.scrollTo({left:items[index].offsetLeft-items[0].offsetLeft,behavior:'smooth'});dots.querySelectorAll('button').forEach((b,n)=>b.classList.toggle('activo',n===index))}items.forEach((_,i)=>{const b=document.createElement('button');b.type='button';b.setAttribute('aria-label','Foto '+(i+1));b.addEventListener('click',()=>go(i));dots.append(b)});document.querySelector('.prev-nc').addEventListener('click',()=>go(index-1));document.querySelector('.next-nc').addEventListener('click',()=>go(index+1));go(0);})();</script></body>
 </html>
