@@ -19,7 +19,7 @@
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Bodoni+Moda:opsz,wght@6..96,400;6..96,500&family=Cormorant+Garamond:ital,wght@0,400;0,500;1,400&family=Courier+Prime&family=Pinyon+Script&display=swap" rel="stylesheet">
-<link rel="stylesheet" href="css/estilos.css?v=itinerario-imagen-20261210">
+<link rel="stylesheet" href="css/estilos.css?v=itinerario-textos4-20261210">
 </head>
 <body class="sobre-cerrado">
 
@@ -122,10 +122,16 @@
       <a class="boton aparece" id="ver-ubicacion" href="#" target="_blank" rel="noopener">Ver ubicación <span aria-hidden="true">›</span></a>
     </div>
 
-    <!-- Línea de tiempo ilustrada (imagen única: se adapta igual en celular y computadora) -->
-    <figure class="itin-figura aparece">
-      <img src="media/itinerario/linea-de-tiempo.webp" alt="Horarios de la boda: 6:40 p. m. llegar 20 minutos antes para acomodarse; 7:00 p. m. ceremonia, el «sí, acepto»; 8:40 p. m. cóctel, para ir calentando motores; 9:10 p. m. cena, barriga llena y corazón contento; 10:15 p. m. brindis, copas arriba; 10:30 p. m. ¡que empiece lo bueno!, a darlo todo en la pista" width="788" height="1400" loading="lazy">
-    </figure>
+    <!-- Línea de tiempo: ilustración de fondo con los textos encima, en las líneas de cada momento -->
+    <div class="itin-tl aparece" role="list" aria-label="Horarios del día">
+      <img class="tl-fondo" src="media/itinerario/linea-de-tiempo-base.webp" alt="" width="941" height="1672" loading="lazy">
+      <div class="tl der" style="--x:60%;--y:30.1%"><p class="tl-hora">7:00 p. m.</p><p class="tl-nombre">Ceremonia</p><p class="tl-desc">El «sí, acepto»</p></div>
+      <div class="tl izq" style="--x:36%;--y:40.8%;width:34%"><p class="tl-hora">8:40 p. m.</p><p class="tl-nombre">Cóctel</p><p class="tl-desc">Para ir calentando motores</p></div>
+      <div class="tl der" style="--x:46%;--y:52.2%;width:26%"><p class="tl-hora">9:10 p. m.</p><p class="tl-nombre">Cena</p><p class="tl-desc">Barriga llena, corazón contento</p></div>
+      <div class="tl der" style="--x:46%;--y:68.1%;width:26%"><p class="tl-hora">10:15 p. m.</p><p class="tl-nombre">Brindis</p><p class="tl-desc">Copas arriba</p></div>
+      <div class="tl der" style="--x:46%;--y:83.5%;width:30%"><p class="tl-hora">10:30 p. m.</p><p class="tl-nombre">¡Que empiece lo bueno!</p><p class="tl-desc">A darlo todo en la pista</p></div>
+      <div class="tl der" style="--x:3%;--y:23.5%;width:34%"><p class="tl-hora">6:40 p. m.</p><p class="tl-nombre">Llegada</p><p class="tl-desc">Llegar 20 minutos antes para acomodarse</p></div>
+    </div>
   </section>
 
   <section class="foto-cielo foto-baile" aria-label="Nohelys y Christopher a caballo en el campo">
@@ -305,7 +311,7 @@
   </form>
 </dialog>
 
-<script src="config.js?v=itinerario-imagen-20261210"></script>
-<script src="js/invitacion.js?v=itinerario-imagen-20261210"></script>
+<script src="config.js?v=itinerario-textos4-20261210"></script>
+<script src="js/invitacion.js?v=itinerario-textos4-20261210"></script>
 </body>
 </html>
