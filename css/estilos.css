@@ -610,9 +610,13 @@ body.sobre-cerrado { overflow: hidden; }
 /* Línea de tiempo: dibujo de fondo y textos en posiciones fijas (%), escala igual en celular y computadora */
 .itin-tl { position: relative; width: min(92vw, 560px); margin: 30px auto 0; container-type: inline-size; }
 .tl-fondo { display: block; width: 100%; height: auto; }
-.tl { position: absolute; left: var(--x); top: var(--y); transform: translateY(-50%); width: 36%; margin: 0; color: var(--vino); }
-.tl.izq { transform: translate(-100%, -50%); text-align: right; }
+.itin-el { position: absolute; left: calc(var(--ex) * 1%); top: calc(var(--ey) * 1%); width: calc(var(--ew) * 1%); height: auto; pointer-events: none; }
+.tl { position: absolute; left: calc(var(--x) * 1%); top: calc(var(--y) * 1%); transform: translateY(-50%); width: 36%; margin: 0; color: var(--vino); }
+.tl::before, .tl::after { content: ""; position: absolute; top: .62em; height: 2px; background: var(--vino); }
 .tl.der { text-align: left; }
+.tl.der::before { right: 100%; width: calc((var(--x) - var(--lx)) * 1cqw); }
+.tl.izq { transform: translate(-100%, -50%); text-align: right; }
+.tl.izq::after { left: 100%; width: calc((var(--lx) - var(--x)) * 1cqw); }
 .tl-hora { font-family: var(--f-mono); font-size: clamp(10px, 2.9cqw, 16px); letter-spacing: .06em; margin: 0; }
 .tl-nombre { font-family: var(--f-script); font-size: clamp(18px, 5.8cqw, 36px); line-height: 1.05; margin: 2px 0 0; }
 .tl-desc { font-family: var(--f-texto); font-style: italic; font-size: clamp(11px, 3.2cqw, 18px); line-height: 1.2; margin: 2px 0 0; opacity: .9; }
