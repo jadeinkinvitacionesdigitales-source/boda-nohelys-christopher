@@ -469,9 +469,17 @@ body.sobre-cerrado { overflow: hidden; }
   background: #142208; /* verde oscuro del video de referencia */
   margin-left: calc(50% - 50vw); width: 100vw;
 }
+/* Pie: crema a todo el ancho (sin rayas) con la columna vino al centro */
 .pie {
+  position: relative; isolation: isolate;
+  margin-left: calc(50% - 50vw); width: 100vw;
   padding-top: 92px;
-  background: linear-gradient(var(--beige), var(--vino) 78px);
+  background: var(--beige);
+}
+.pie::before {
+  content: ""; position: absolute; top: 0; bottom: 0; left: 50%; z-index: -1;
+  transform: translateX(-50%); width: min(600px, 100%);
+  background: linear-gradient(var(--beige), var(--vino) 78px, var(--vino));
 }
 
 .galeria .boton { margin-top: 18px; }
@@ -557,7 +565,7 @@ body.sobre-cerrado { overflow: hidden; }
 }
 
 /* Cortes curvos entre secciones: una banda con la misma ola de las fotos, volteada, en el borde superior */
-.album::before, #playlist::before {
+.album::before, #playlist::before, .foto-cierre::before {
   content: ""; position: absolute; left: 0; right: 0; top: -1px; z-index: 1;
   height: clamp(40px, 9vw, 90px); pointer-events: none;
   transform: scaleY(-1);
@@ -575,6 +583,15 @@ body.sobre-cerrado { overflow: hidden; }
   padding-top: calc(clamp(40px, 9vw, 90px) + 36px);
 }
 #playlist::before { background: #142208; }
+
+/* Confirma (RSVP) a todo el ancho en crema, sin rayas; la foto final entra con corte curvo en ese mismo crema */
+#rsvp {
+  margin-left: calc(50% - 50vw); width: 100vw;
+  background: var(--beige);
+}
+.foto-suelta.foto-cierre { overflow: hidden; }
+.foto-suelta.foto-cierre .foto { aspect-ratio: 933 / 1400; background-size: cover; background-position: center; }
+.foto-cierre::before { background: var(--beige); }
 
 /* Ilustración de la iglesia en el itinerario (sustituye al monograma) */
 .iglesia { display: block; width: min(78vw, 300px); height: auto; margin: 18px auto 10px; }
