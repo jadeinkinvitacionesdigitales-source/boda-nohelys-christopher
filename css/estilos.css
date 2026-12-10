@@ -6,6 +6,7 @@
   --beige: #f3ece0;
   --beige-2: #ebe1d1;
   --vino: #490b1a;        /* Cab Sav: fondos oscuros */
+  --aceituna: #6f7447;    /* Rayas de la portada */
   --burgundy: #782f40;    /* títulos y botones */
   --azul: #a2c0dd;        /* sky blue */
   --azul-claro: #cddcec;
@@ -32,7 +33,7 @@ body {
 }
 /* En computadora: columna de celular sobre rayas suaves */
 @media (min-width: 560px) {
-  body { background: repeating-linear-gradient(90deg, var(--azul-claro) 0 26px, var(--beige) 26px 52px); }
+  body { background: repeating-linear-gradient(90deg, var(--aceituna) 0 26px, var(--beige) 26px 52px); }
   #invitacion { box-shadow: 0 0 60px rgba(73, 11, 26, .18); }
 }
 #invitacion { max-width: var(--ancho); margin: 0 auto; background: var(--beige); overflow-x: hidden; }
@@ -93,7 +94,7 @@ body.sobre-cerrado { overflow: hidden; }
 .hero-nombres span { font-family: var(--f-caps); font-style: italic; font-size: .5em; color: var(--burgundy); }
 
 /* ---------- Tarjeta de encaje sobre rayas ---------- */
-.rayas { background: repeating-linear-gradient(90deg, var(--burgundy) 0 24px, var(--azul) 24px 48px); }
+.rayas { background: repeating-linear-gradient(90deg, var(--beige) 0 24px, var(--aceituna) 24px 48px); }
 .portada { position: relative; padding: 68px 10px 84px; display: flex; justify-content: center; }
 .encaje {
   container-type: inline-size;
@@ -418,13 +419,15 @@ body.sobre-cerrado { overflow: hidden; }
 .hero .foto { position: relative; }
 .hero .foto::after {
   content: ""; position: absolute; left: 0; right: 0; bottom: -1px; height: 14%;
-  background: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 1000 100' preserveAspectRatio='none'%3E%3Cpath d='M0 60 Q250 5 500 45 T1000 35 V100 H0Z' fill='%23f3ece0'/%3E%3C/svg%3E") center / 100% 100% no-repeat;
+  background: repeating-linear-gradient(90deg, var(--beige) 0 24px, var(--aceituna) 24px 48px);
+  -webkit-mask: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 1000 100' preserveAspectRatio='none'%3E%3Cpath d='M0 60 Q250 5 500 45 T1000 35 V100 H0Z' fill='%23f3ece0'/%3E%3C/svg%3E") center / 100% 100% no-repeat;
+  mask: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 1000 100' preserveAspectRatio='none'%3E%3Cpath d='M0 60 Q250 5 500 45 T1000 35 V100 H0Z' fill='%23f3ece0'/%3E%3C/svg%3E") center / 100% 100% no-repeat;
   pointer-events: none;
 }
 .portada.rayas {
   background-image:
-    linear-gradient(var(--beige), transparent 80px, transparent calc(100% - 85px), var(--beige)),
-    repeating-linear-gradient(90deg, var(--burgundy) 0 22px, var(--azul) 26px 46px, var(--burgundy) 50px);
+    linear-gradient(transparent calc(100% - 85px), var(--beige)),
+    repeating-linear-gradient(90deg, var(--beige) 0 24px, var(--aceituna) 24px 48px);
 }
 .fecha-grande {
   padding-top: 80px;
@@ -445,7 +448,7 @@ body.sobre-cerrado { overflow: hidden; }
 .galeria-qr figcaption { margin-top: 10px; color: var(--beige); font-size: 1rem; }
 
 /* ---------- Escritorio: portada a pantalla completa (la invitación sigue en su columna) ---------- */
-.hero-frase, .portada-nombres { display: none; }
+.hero-frase { display: none; }
 @media (min-width: 900px) {
   #invitacion { overflow: visible; }
   .hero { width: 100vw; margin-left: calc(50% - 50vw); }
@@ -462,11 +465,4 @@ body.sobre-cerrado { overflow: hidden; }
     text-align: center; font-family: var(--f-caps); font-size: 20px; letter-spacing: .08em;
     color: var(--beige);
   }
-  .portada-nombres {
-    display: block; margin: 0 0 30px; text-align: center; font-family: var(--f-caps);
-    font-size: 44px; line-height: 1.2; color: var(--vino);
-  }
-  .portada-nombres span { font-style: italic; color: var(--burgundy); }
-  .portada { flex-direction: column; align-items: center; }
-  .portada-nombres { width: 100%; }
 }
