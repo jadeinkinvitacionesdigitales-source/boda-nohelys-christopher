@@ -417,7 +417,18 @@ body.sobre-cerrado { overflow: hidden; }
 .hero .foto { aspect-ratio: 4 / 5; background-size: cover; background-position: 42% 20%; }
 .hero-monograma { margin: -170px auto 0; width: min(40vw, 150px); }
 /* Celular: solo la inicial sobre la foto; sin nombres ni espacio crema, las rayas siguen directo */
-.hero .hero-texto, .hero .hero-bajar { display: none; }
+.hero .hero-texto { display: none; }
+@media (max-width: 899px) {
+  /* Celular: la ola del borde de la foto es del color del fondo (corta la foto) */
+  .hero .foto::after { background-image: none; background-color: var(--beige); }
+  /* Monograma sobre la foto, un poco más arriba; la flecha sobre la foto, más arriba aún */
+  .hero-monograma { margin-top: -215px; }
+  .hero .hero-bajar {
+    display: flex; position: absolute; left: 50%; top: 118px; transform: translateX(-50%);
+    margin: 0; height: 60px; z-index: 3;
+  }
+  .hero .hero-bajar span { border-color: var(--beige); }
+}
 /* Celular: el monograma queda completo sobre la foto, sin cortarse con la ola */
 .hero-monograma { z-index: 3; }
 
