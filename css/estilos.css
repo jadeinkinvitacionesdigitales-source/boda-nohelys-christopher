@@ -525,8 +525,13 @@ body.sobre-cerrado { overflow: hidden; }
 }
 
 /* Foto de los caballos (vertical): grande a pantalla completa; Dress code en crema a todo el ancho */
-.foto-baile img { height: clamp(480px, 150vw, 760px); object-position: 50% 45%; }
+.foto-baile img { height: auto; }
 #dress-code {
   margin-left: calc(50% - 50vw); width: 100vw;
   background: var(--beige);
 }
+#obsequios {
+  margin-left: calc(50% - 50vw); width: 100vw;
+  background: var(--beige);
+}
+.foto-dron img { height: clamp(440px, 125vw, 640px); object-position: 50% 50%; }
