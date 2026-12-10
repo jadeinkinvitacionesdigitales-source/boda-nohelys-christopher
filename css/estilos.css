@@ -603,36 +603,9 @@ body.sobre-cerrado { overflow: hidden; }
   background: var(--beige);
 }
 
-/* Itinerario centrado: línea de champán al centro, filas simétricas y dibujos alternados */
-.itin-lam {
-  position: relative; display: flex; flex-direction: column; gap: clamp(18px, 4cqw, 34px);
-  width: min(94vw, 760px); margin: 30px auto 0; container-type: inline-size;
-}
-.itin-lam::before {
-  content: ""; position: absolute; top: 10px; bottom: 10px; left: 50%; width: 4px; transform: translateX(-50%);
-  background: radial-gradient(circle, #d9b65a 2px, transparent 2.6px) 0 0 / 4px 14px repeat-y;
-  opacity: .9; z-index: 0;
-}
-.fila {
-  position: relative; z-index: 1; display: grid; grid-template-columns: 1fr 1fr; align-items: center;
-}
-.fila .dib {
-  width: min(48cqw, 330px); height: auto; mix-blend-mode: multiply; justify-self: end; grid-column: 1; grid-row: 1;
-}
-.fila .txt { grid-column: 2; grid-row: 1; text-align: left; padding: 0 0 0 clamp(14px, 4cqw, 40px); }
-.fila.rev .dib { justify-self: start; grid-column: 2; }
-.fila.rev .txt { grid-column: 1; text-align: right; padding: 0 clamp(14px, 4cqw, 40px) 0 0; }
-.itin-hora { font-family: var(--f-mono); font-size: clamp(9px, 2.6cqw, 14px); letter-spacing: .08em; margin: 0; color: var(--vino); }
-.itin-nombre { font-family: var(--f-script); font-size: clamp(16px, 5.2cqw, 40px); line-height: 1.05; margin: 0; color: var(--vino); }
-.itin-desc { font-family: var(--f-texto); font-size: clamp(10px, 2.9cqw, 18px); line-height: 1.2; margin: 2px 0 0; color: var(--vino); opacity: .85; }
-.decor {
-  position: relative; z-index: 1; display: grid; grid-template-columns: repeat(4, minmax(0, 1fr));
-  justify-items: center; align-items: center; gap: clamp(4px, 2cqw, 20px);
-  margin-top: clamp(10px, 3cqw, 24px); background: var(--beige); padding: 6px 2cqw;
-}
-.decor img { width: 100%; max-width: 200px; height: auto; mix-blend-mode: multiply; }
-.decor img:first-child { justify-self: start; }
-.decor img:last-child { justify-self: end; }
+/* Línea de tiempo ilustrada: imagen centrada, se escala con el ancho de la pantalla */
+.itin-figura { width: min(92vw, 560px); margin: 30px auto 0; }
+.itin-figura img { display: block; width: 100%; height: auto; }
 
 /* Foto de los caballos (vertical): grande a pantalla completa; Dress code en crema a todo el ancho */
 .foto-baile img { height: auto; }
