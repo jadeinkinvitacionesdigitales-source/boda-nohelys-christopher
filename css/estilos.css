@@ -535,6 +535,27 @@ body.sobre-cerrado { overflow: hidden; }
   pointer-events: none;
 }
 
+/* Foto dentro del álbum: corte recto arriba y ola abajo que se funde con el verde del álbum */
+.foto-album {
+  position: relative; overflow: hidden; margin: 0 0 0; width: 100%;
+  margin-top: 60px;
+}
+.foto-album img {
+  display: block; width: 100%; height: clamp(440px, 125vw, 640px);
+  object-fit: cover; object-position: 50% 40%;
+}
+.foto-album::after {
+  content: ""; position: absolute; left: 0; right: 0; bottom: -1px;
+  height: clamp(40px, 9vw, 90px);
+  background: #142208;
+  -webkit-mask: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 1000 100' preserveAspectRatio='none'%3E%3Cpath d='M0 60 Q250 5 500 45 T1000 35 V100 H0Z' fill='%23000'/%3E%3C/svg%3E") center / 100% 100% no-repeat;
+  mask: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 1000 100' preserveAspectRatio='none'%3E%3Cpath d='M0 60 Q250 5 500 45 T1000 35 V100 H0Z' fill='%23000'/%3E%3C/svg%3E") center / 100% 100% no-repeat;
+  pointer-events: none;
+}
+@media (min-width: 900px) {
+  .foto-album img { height: auto; }
+}
+
 /* Ilustración de la iglesia en el itinerario (sustituye al monograma) */
 .iglesia { display: block; width: min(78vw, 300px); height: auto; margin: 18px auto 10px; }
 
