@@ -75,25 +75,53 @@
   };
   document.querySelectorAll('[data-foto]').forEach((el) => ponerFoto(el, fotos[el.dataset.foto]));
 
-  // Álbum: fotos verticales una debajo de otra, en grande
-  const albumFotos = q('#album-fotos');
-  const album = (fotos.album && fotos.album.length ? fotos.album : ['', '', '']);
-  album.forEach((src, i) => {
+  // Álbum: carrusel; cada foto se ve completa y grande
+  const pista = q('#album-fotos');
+  const puntos = q('#album-puntos');
+  const album = (fotos.album || []).map((src) => String(src || '').split('|')[0].trim()).filter(Boolean);
+  album.forEach((ruta, i) => {
     const el = document.createElement('figure');
-    el.className = 'foto aparece';
-    const [ruta] = String(src || '').split('|').map((texto) => texto.trim());
-    if (ruta) {
-      const imagen = document.createElement('img');
-      imagen.src = ruta;
-      imagen.alt = 'Foto ' + (i + 1) + ' de los novios';
-      imagen.loading = 'lazy';
-      imagen.decoding = 'async';
-      el.append(imagen);
-    } else {
-      el.classList.add('vacia');
-    }
-    albumFotos.append(el);
+    el.className = 'carrusel-foto';
+    const imagen = document.createElement('img');
+    imagen.src = ruta;
+    imagen.alt = 'Foto ' + (i + 1) + ' de los novios';
+    imagen.loading = 'lazy';
+    imagen.decoding = 'async';
+    el.append(imagen);
+    pista.append(el);
+
+    const punto = document.createElement('button');
+    punto.type = 'button';
+    punto.setAttribute('aria-label', 'Foto ' + (i + 1));
+    puntos.append(punto);
   });
+  const diapositivas = [...pista.children];
+  const botonesPunto = [...puntos.children];
+  let actual = 0;
+  const margenIzquierdo = () => parseFloat(getComputedStyle(pista).paddingLeft) || 0;
+  const marcar = () => {
+    botonesPunto.forEach((b, i) => b.classList.toggle('activo', i === actual));
+  };
+  const irA = (i) => {
+    if (!diapositivas.length) return;
+    actual = (i + diapositivas.length) % diapositivas.length;
+    pista.scrollTo({ left: diapositivas[actual].offsetLeft - margenIzquierdo(), behavior: 'smooth' });
+    marcar();
+  };
+  pista.addEventListener('scroll', () => {
+    const x = pista.scrollLeft + margenIzquierdo();
+    let mejor = 0;
+    let distancia = Infinity;
+    diapositivas.forEach((d, i) => {
+      const k = Math.abs(d.offsetLeft - x);
+      if (k < distancia) { distancia = k; mejor = i; }
+    });
+    if (mejor !== actual) { actual = mejor; marcar(); }
+  }, { passive: true });
+  botonesPunto.forEach((b, i) => b.addEventListener('click', () => irA(i)));
+  q('.carrusel-flecha.prev').addEventListener('click', () => irA(actual - 1));
+  q('.carrusel-flecha.next').addEventListener('click', () => irA(actual + 1));
+  marcar();
 
   // ---------- Enlaces ----------
   q('#ver-ceremonia').href = C.mapaCeremonia || ('https://www.google.com/maps/search/?api=1&query=' + encodeURIComponent(C.ceremonia || ''));

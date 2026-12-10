@@ -253,12 +253,31 @@ body.sobre-cerrado { overflow: hidden; }
 .linea-titulo::before, .linea-titulo::after { content: ""; flex: 1; border-top: 1px solid var(--burgundy); opacity: .6; }
 .gracias-script { margin-top: 34px; font-family: var(--f-script); font-size: clamp(36px, 10vw, 44px); line-height: 1.2; }
 
-/* Álbum: fotos verticales una debajo de otra y galería de invitados */
+/* Álbum: carrusel con cada foto completa y grande (como el video de referencia) y galería de invitados */
 .album { padding: 70px 0 130px; }
-.album-fotos { display: grid; gap: 22px; width: min(560px, 92%); margin: 8px auto 0; }
-.album-fotos .foto { margin: 0; aspect-ratio: auto; background: none; overflow: hidden; border-radius: 50%; }
-.album-fotos .foto img { display: block; width: 100%; height: auto; }
-.album-fotos .foto.vacia { aspect-ratio: 2 / 3; background: var(--azul-claro); }
+.carrusel { position: relative; max-width: 1200px; margin: 8px auto 0; }
+.carrusel-pista {
+  position: relative; display: flex; align-items: center; gap: 16px;
+  overflow-x: auto; scroll-snap-type: x mandatory; scroll-behavior: smooth; scrollbar-width: none;
+  padding: 0 10vw; scroll-padding: 0 10vw;
+}
+.carrusel-pista::-webkit-scrollbar { display: none; }
+.carrusel-foto { flex: 0 0 80vw; margin: 0; scroll-snap-align: start; }
+.carrusel-foto img { display: block; width: 100%; height: auto; border-radius: clamp(28px, 7vw, 48px); }
+.carrusel-flecha {
+  position: absolute; top: 50%; transform: translateY(-50%); z-index: 2;
+  width: 44px; height: 44px; padding: 0; border: 0; border-radius: 50%; background: transparent;
+  color: var(--beige); font-size: 40px; line-height: 1; cursor: pointer; text-shadow: 0 1px 5px #000a;
+}
+.carrusel-flecha.prev { left: 2px; }
+.carrusel-flecha.next { right: 2px; }
+.carrusel-puntos { display: flex; flex-wrap: wrap; justify-content: center; gap: 9px; margin-top: 22px; }
+.carrusel-puntos button { width: 9px; height: 9px; padding: 0; border: 0; border-radius: 50%; background: var(--beige); opacity: .45; cursor: pointer; }
+.carrusel-puntos button.activo { opacity: 1; }
+@media (min-width: 760px) {
+  .carrusel-pista { padding: 0 24px; scroll-padding: 0 24px; }
+  .carrusel-foto { flex: 0 0 calc((100% - 32px) / 3); }
+}
 .galeria { margin: 70px 26px 0; padding-top: 50px; border-top: 1px solid rgba(162, 192, 221, .35); }
 .album .texto { color: var(--beige); }
 
@@ -447,7 +466,8 @@ body.sobre-cerrado { overflow: hidden; }
 }
 .album {
   padding-top: 90px;
-  background: linear-gradient(var(--beige), var(--vino) 76px, var(--vino) calc(100% - 90px), var(--beige));
+  background: #142208; /* verde oscuro del video de referencia */
+  margin-left: calc(50% - 50vw); width: 100vw;
 }
 .pie {
   padding-top: 92px;
