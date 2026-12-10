@@ -420,7 +420,7 @@ body.sobre-cerrado { overflow: hidden; }
 .hero .foto::after {
   background-attachment: fixed;
   content: ""; position: absolute; left: 0; right: 0; bottom: -1px; height: 14%;
-  background: repeating-linear-gradient(90deg, var(--beige) 0 24px, var(--aceituna) 24px 48px);
+  background-image: repeating-linear-gradient(90deg, var(--beige) 0 24px, var(--aceituna) 24px 48px);
   -webkit-mask: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 1000 100' preserveAspectRatio='none'%3E%3Cpath d='M0 60 Q250 5 500 45 T1000 35 V100 H0Z' fill='%23f3ece0'/%3E%3C/svg%3E") center / 100% 100% no-repeat;
   mask: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 1000 100' preserveAspectRatio='none'%3E%3Cpath d='M0 60 Q250 5 500 45 T1000 35 V100 H0Z' fill='%23f3ece0'/%3E%3C/svg%3E") center / 100% 100% no-repeat;
   pointer-events: none;
