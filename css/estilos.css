@@ -544,7 +544,7 @@ body.sobre-cerrado { overflow: hidden; }
 }
 
 /* Cortes curvos entre secciones: una banda con la misma ola de las fotos, volteada, en el borde superior */
-.album::before, #playlist::before {
+.album::before {
   content: ""; position: absolute; left: 0; right: 0; top: -1px; z-index: 1;
   height: clamp(40px, 9vw, 90px); pointer-events: none;
   transform: scaleY(-1);
@@ -554,14 +554,14 @@ body.sobre-cerrado { overflow: hidden; }
 /* Álbum: la banda superior es crema (la sección de obsequios) */
 .album::before { background: var(--beige); }
 
-/* ¿Bailamos? a todo el ancho, en crema, con el corte curvo sobre el verde del álbum */
+/* ¿Bailamos? a todo el ancho, en crema */
 #playlist {
-  position: relative;
   margin-left: calc(50% - 50vw); width: 100vw;
   background: var(--beige);
-  padding-top: calc(clamp(40px, 9vw, 90px) + 36px);
 }
-#playlist::before { background: #142208; }
+
+/* Espacio reservado para la siguiente foto (se verá azul claro hasta que se cambie) */
+.foto-vacia { height: clamp(440px, 125vw, 640px); background: var(--azul-claro); }
 
 /* Confirma (RSVP) a todo el ancho en crema, sin rayas */
 #rsvp {
