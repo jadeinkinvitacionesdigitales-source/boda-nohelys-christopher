@@ -523,3 +523,10 @@ body.sobre-cerrado { overflow: hidden; }
   margin-left: calc(50% - 50vw); width: 100vw;
   background: var(--beige);
 }
+
+/* Foto de los caballos (vertical): grande a pantalla completa; Dress code en crema a todo el ancho */
+.foto-baile img { height: clamp(480px, 150vw, 760px); object-position: 50% 45%; }
+#dress-code {
+  margin-left: calc(50% - 50vw); width: 100vw;
+  background: var(--beige);
+}
