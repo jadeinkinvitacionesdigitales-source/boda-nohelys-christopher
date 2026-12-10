@@ -416,7 +416,8 @@ body.sobre-cerrado { overflow: hidden; }
 /* Celular: la portada ocupa más alto y la pareja queda centrada, con cabezas visibles */
 .hero .foto { aspect-ratio: 4 / 5; background-size: cover; background-position: 42% 20%; }
 .hero-monograma { margin: -170px auto 0; width: min(40vw, 150px); }
-.hero .hero-texto { padding-top: 46px; position: relative; z-index: 3; }
+/* Celular: solo la inicial sobre la foto; sin nombres ni espacio crema, las rayas siguen directo */
+.hero .hero-texto, .hero .hero-bajar { display: none; }
 /* Celular: el monograma queda completo sobre la foto, sin cortarse con la ola */
 .hero-monograma { z-index: 3; }
 
