@@ -81,7 +81,11 @@ body.sobre-cerrado { overflow: hidden; }
   position: relative; z-index: 2; display: flex; justify-content: center;
   margin: -190px auto 0; width: min(32vw, 124px);
 }
-.hero-monograma .monograma { margin: 0; width: 100%; background: #f6efe2; }
+.hero-monograma .monograma {
+  margin: 0; width: 100%; aspect-ratio: 905 / 1134; background: #f6efe2;
+  -webkit-mask: url("../media/monograma-hero.png") center / contain no-repeat;
+  mask: url("../media/monograma-hero.png") center / contain no-repeat;
+}
 .hero-texto .sobre-ante { display: block; }
 .hero-nombres { font-family: var(--f-script); font-size: clamp(40px, 11vw, 54px); line-height: 1.2; padding: 0 12px; }
 .hero-nombres span { font-family: var(--f-caps); font-style: italic; font-size: .5em; color: var(--burgundy); }
