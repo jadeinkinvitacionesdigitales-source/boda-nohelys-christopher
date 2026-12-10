@@ -82,6 +82,7 @@ body.sobre-cerrado { overflow: hidden; }
 .hero-monograma {
   position: relative; z-index: 2; display: flex; justify-content: center;
   margin: -190px auto 0; width: min(32vw, 124px);
+  filter: drop-shadow(0 2px 8px rgba(0, 0, 0, .55));
 }
 .hero-monograma .monograma {
   margin: 0; width: 100%; aspect-ratio: 651 / 532; background: #fbf6ea;
@@ -497,7 +498,7 @@ body.sobre-cerrado { overflow: hidden; }
   .hero-frase {
     display: block; position: absolute; left: 0; right: 0; bottom: calc(7vh + 232px); z-index: 2;
     text-align: center; font-family: var(--f-caps); font-size: 20px; letter-spacing: .08em;
-    color: var(--beige);
+    color: var(--beige); text-shadow: 0 2px 10px rgba(0, 0, 0, .6);
   }
 }
 
