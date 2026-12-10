@@ -490,13 +490,13 @@ body.sobre-cerrado { overflow: hidden; }
   .hero .foto { aspect-ratio: auto; height: 100vh; background-size: cover; background-position: center 30%; }
   .hero .foto-difuminada:not(.vacia) { -webkit-mask-image: none; mask-image: none; }
   .hero-monograma {
-    position: absolute; left: 50%; bottom: 7vh; transform: translateX(-50%);
+    position: absolute; left: 50%; top: 50%; transform: translate(-50%, -50%);
     margin: 0; width: 200px; z-index: 2;
   }
   .hero-texto { display: none; }
   .hero-monograma .monograma { background: #fbf6ea; }
   .hero-frase {
-    display: block; position: absolute; left: 0; right: 0; bottom: calc(7vh + 232px); z-index: 2;
+    display: block; position: absolute; left: 0; right: 0; top: calc(50% + 130px); z-index: 2;
     text-align: center; font-family: var(--f-caps); font-size: 20px; letter-spacing: .08em;
     color: var(--beige); text-shadow: 0 2px 10px rgba(0, 0, 0, .6);
   }
