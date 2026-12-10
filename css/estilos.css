@@ -603,42 +603,29 @@ body.sobre-cerrado { overflow: hidden; }
   background: var(--beige);
 }
 
-/* Línea de tiempo con dibujos (igual a la referencia): línea punteada y filas alternadas */
-.itin {
-  position: relative; list-style: none; margin: 34px auto 0; padding: 0;
-  max-width: 720px; display: grid; gap: 22px;
+/* Itinerario: composición de ilustraciones y línea de champán, igual a la referencia.
+   Todo va en % del recuadro, así se adapta a celular y computadora. */
+.itin-lam {
+  position: relative; width: min(94vw, 760px); aspect-ratio: 0.9; margin: 30px auto 0;
+  container-type: inline-size;
 }
-.itin::before {
-  content: ""; position: absolute; top: 40px; bottom: 40px; left: 48px;
-  border-left: 2px dotted rgba(73, 11, 26, .55); transform: translateX(-50%);
+.itin-linea { position: absolute; inset: 0; width: 100%; height: 100%; overflow: visible; }
+.itin-linea path { fill: none; vector-effect: non-scaling-stroke; stroke-linecap: round; }
+.trazo-sólido { stroke: rgba(73, 11, 26, .75); stroke-width: 1.2; transform: translateX(-1.4%); }
+.trazo-burbujas { stroke: #d9b65a; stroke-width: 5; stroke-dasharray: 0.4 9; transform: translateX(-1.4%); }
+.ilu {
+  position: absolute; left: var(--x); top: var(--y); width: var(--w); height: auto;
+  transform: translate(-50%, -50%) rotate(var(--r, 0deg)); mix-blend-mode: multiply;
 }
-.itin-fila {
-  position: relative; display: grid; grid-template-columns: 96px 1fr; align-items: center; gap: 18px;
+.lbl {
+  position: absolute; left: var(--x); top: var(--y); width: 32%;
+  transform: translateY(-50%); color: var(--vino);
 }
-.itin-dibujo {
-  width: 96px; height: auto; mix-blend-mode: multiply; justify-self: center; background: transparent;
-}
-.itin-texto { text-align: left; }
-.itin-hora { font-family: var(--f-mono); font-size: .72rem; letter-spacing: .12em; color: var(--vino); margin: 0; }
-.itin-nombre { font-family: var(--f-script); font-size: 2rem; line-height: 1.1; color: var(--vino); margin: 2px 0 0; }
-.itin-desc { font-family: var(--f-texto); font-size: 1rem; color: var(--vino); margin: 2px 0 0; opacity: .85; }
-.itin-decor { display: none; }
-
-@media (min-width: 760px) {
-  .itin { grid-template-columns: 1fr; max-width: 860px; gap: 34px; }
-  .itin::before { left: 50%; }
-  .itin-fila { grid-template-columns: 1fr 1fr; gap: 40px; min-height: 200px; }
-  .itin-dibujo { width: 210px; grid-column: 1; justify-self: end; grid-row: 1; }
-  .itin-texto { grid-column: 2; grid-row: 1; text-align: left; }
-  .itin-fila:nth-child(even) .itin-dibujo { grid-column: 2; justify-self: start; }
-  .itin-fila:nth-child(even) .itin-texto { grid-column: 1; text-align: right; }
-  .itin-nombre { font-size: 2.6rem; }
-  .itin-decor {
-    display: flex; flex-wrap: wrap; justify-content: center; align-items: center; gap: 28px;
-    max-width: 860px; margin: 40px auto 0;
-  }
-  .itin-decor img { width: 130px; height: auto; mix-blend-mode: multiply; }
-}
+.lbl.izq { transform: translate(-100%, -50%); text-align: right; }
+.lbl.der { text-align: left; }
+.itin-hora { font-family: var(--f-mono); font-size: clamp(9px, 2.6cqw, 14px); letter-spacing: .08em; margin: 0; }
+.itin-nombre { font-family: var(--f-script); font-size: clamp(16px, 5.2cqw, 40px); line-height: 1.05; margin: 0; }
+.itin-desc { font-family: var(--f-texto); font-size: clamp(10px, 2.9cqw, 18px); line-height: 1.2; margin: 2px 0 0; opacity: .85; }
 
 /* Foto de los caballos (vertical): grande a pantalla completa; Dress code en crema a todo el ancho */
 .foto-baile img { height: auto; }
