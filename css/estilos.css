@@ -104,10 +104,10 @@ body.sobre-cerrado { overflow: hidden; }
   text-align: center;
 }
 .encaje-texto {
-  position: absolute; inset: 15% 15% 18%;
+  position: absolute; inset: 11% 11% 11%;
   display: flex; flex-direction: column; align-items: center; justify-content: center;
 }
-.encaje-lazo { display: block; color: var(--azul); font-size: 7cqw; line-height: 1; margin-bottom: 2.5cqw; }
+.encaje-lazo { display: block; color: var(--azul); font-size: 6cqw; line-height: 1; margin-bottom: 1cqw; }
 .encaje .mono { font-size: 2.9cqw; text-transform: uppercase; letter-spacing: .12em; }
 .titulo-caps {
   margin-top: 4cqw;
@@ -123,6 +123,16 @@ body.sobre-cerrado { overflow: hidden; }
 .nombres-script .y { font-family: var(--f-caps); font-style: italic; font-size: .42em; color: var(--azul); margin: -1cqw 0; }
 .puntos { color: var(--azul); letter-spacing: .14em; margin: 2.5cqw 0 3cqw; font-size: 3.4cqw; }
 .encaje .convite { margin: 2cqw 0 0; line-height: 1.35; }
+.encaje-bendicion { margin: 0; font-family: var(--f-caps); text-transform: uppercase; font-size: 3.9cqw; line-height: 1.18; letter-spacing: .03em; color: var(--vino); }
+.encaje-familias { display: grid; grid-template-columns: 1fr 1fr; gap: 2.5cqw; margin: 2.5cqw 0 0; width: 100%; font-family: var(--f-texto); font-size: 3cqw; line-height: 1.22; color: var(--vino); }
+.encaje-familias p { margin: .2cqw 0; }
+.encaje-familias-titulo { font-weight: 700; text-transform: uppercase; letter-spacing: 0; font-size: 2.7cqw; white-space: nowrap; }
+.encaje-amp { font-family: var(--f-caps); font-style: italic; color: var(--slate); }
+.encaje-puntos { margin: 1.6cqw 0; color: var(--slate); font-size: 2cqw; letter-spacing: .3em; line-height: 1; }
+.encaje-nombres { margin: 0; display: flex; flex-direction: column; align-items: center; line-height: 1; color: var(--vino); }
+.encaje-nombre { font-family: var(--f-script); font-size: 9.2cqw; line-height: 1.1; }
+.encaje-amp-grande { font-family: var(--f-script); font-size: 6cqw; line-height: 1; color: var(--slate); margin: 0; }
+.encaje-convite { margin: 0; font-family: var(--f-texto); font-size: 3cqw; line-height: 1.2; letter-spacing: .02em; text-transform: uppercase; color: var(--vino); }
 .fecha-corta { margin-top: 1.5cqw; font-family: var(--f-caps); font-size: 5.6cqw; letter-spacing: .2em; }
 
 /* Tarjeta con esquinas recortadas (aviso para papás) */
@@ -457,4 +467,6 @@ body.sobre-cerrado { overflow: hidden; }
     font-size: 44px; line-height: 1.2; color: var(--vino);
   }
   .portada-nombres span { font-style: italic; color: var(--burgundy); }
+  .portada { flex-direction: column; align-items: center; }
+  .portada-nombres { width: 100%; }
 }
