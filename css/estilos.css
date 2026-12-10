@@ -535,3 +535,13 @@ body.sobre-cerrado { overflow: hidden; }
   background: var(--beige);
 }
 .foto-dron img { height: clamp(440px, 125vw, 640px); object-position: 50% 50%; }
+
+/* ---------- Todas las fotos a pantalla completa (ancho total de la ventana) ---------- */
+.foto-suelta {
+  margin-left: calc(50% - 50vw); width: 100vw;
+}
+.foto-suelta .foto { aspect-ratio: 3 / 2; background-size: cover; background-position: center; }
+@media (min-width: 900px) {
+  /* En computadora la foto se muestra completa, sin recortar, a todo el ancho */
+  .foto-cielo img, .foto-besos img, .foto-dron img, .foto-baile img { height: auto; }
+}
