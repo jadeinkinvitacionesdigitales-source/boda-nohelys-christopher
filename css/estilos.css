@@ -77,6 +77,12 @@ body.sobre-cerrado { overflow: hidden; }
 .hero { position: relative; }
 .hero .foto { aspect-ratio: 3 / 4; }
 .hero-texto { position: absolute; left: 0; right: 0; bottom: 6%; text-align: center; color: var(--vino); }
+.hero-monograma {
+  position: relative; z-index: 2; display: flex; justify-content: center;
+  margin: -58px auto 0; width: 150px; padding: 18px 0 14px; border-radius: 50%;
+  background: var(--beige);
+}
+.hero-monograma .monograma { margin: 0; width: 84px; }
 .hero-texto .sobre-ante { display: block; }
 .hero-nombres { font-family: var(--f-script); font-size: clamp(40px, 11vw, 54px); line-height: 1.2; padding: 0 12px; }
 .hero-nombres span { font-family: var(--f-caps); font-style: italic; font-size: .5em; color: var(--burgundy); }
@@ -400,7 +406,7 @@ body.sobre-cerrado { overflow: hidden; }
 }
 .fecha-grande {
   padding-top: 80px;
-  background: linear-gradient(var(--beige), var(--vino) 64px, var(--vino) calc(100% - 80px), var(--beige));
+  background: var(--vino);
 }
 .album {
   padding-top: 90px;
