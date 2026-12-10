@@ -138,7 +138,7 @@ body.sobre-cerrado { overflow: hidden; }
 }
 .foto-suelta { position: relative; }
 /* Foto de obsequios: borde superior con difuminado leve de 0.5 cm */
-.foto-difuminada[data-foto="obsequios"] {
+[data-foto="obsequios"] {
   -webkit-mask-image: linear-gradient(to bottom, transparent 0, #000 0.5cm);
   mask-image: linear-gradient(to bottom, transparent 0, #000 0.5cm);
 }
