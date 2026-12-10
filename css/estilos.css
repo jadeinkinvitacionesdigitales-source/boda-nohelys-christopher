@@ -418,17 +418,6 @@ body.sobre-cerrado { overflow: hidden; }
 .hero-monograma { margin: -170px auto 0; width: min(40vw, 150px); }
 /* Celular: solo la inicial sobre la foto; sin nombres ni espacio crema, las rayas siguen directo */
 .hero .hero-texto { display: none; }
-@media (max-width: 899px) {
-  /* Celular: la ola del borde de la foto es del color del fondo (corta la foto) */
-  .hero .foto::after { background-image: none; background-color: var(--beige); }
-  /* Monograma sobre la foto, un poco más arriba; la flecha sobre la foto, más arriba aún */
-  .hero-monograma { margin-top: -215px; }
-  .hero .hero-bajar {
-    display: flex; position: absolute; left: 50%; top: 118px; transform: translateX(-50%);
-    margin: 0; height: 60px; z-index: 3;
-  }
-  .hero .hero-bajar span { border-color: var(--beige); }
-}
 /* Celular: el monograma queda completo sobre la foto, sin cortarse con la ola */
 .hero-monograma { z-index: 3; }
 
@@ -453,7 +442,7 @@ body.sobre-cerrado { overflow: hidden; }
 }
 @media (prefers-reduced-motion: reduce) { .hero-bajar span { animation: none; opacity: 1; } }
 .hero-monograma .monograma { background: #fbf6ea; filter: drop-shadow(0 3px 10px rgba(0, 0, 0, .7)); }
-.hero-monograma { filter: drop-shadow(0 2px 10px rgba(0, 0, 0, .6)); }
+.hero-monograma { filter: drop-shadow(0 3px 14px rgba(0, 0, 0, .75)) drop-shadow(0 0 2px rgba(0, 0, 0, .5)); }
 
 .hero-texto { position: static; padding: 18px 10px 22px; }
 .foto-bn .foto { filter: none; }
@@ -542,7 +531,7 @@ body.sobre-cerrado { overflow: hidden; }
   .hero-frase {
     display: block; position: absolute; left: 0; right: 0; top: calc(50% + 130px); z-index: 2;
     text-align: center; font-family: var(--f-caps); font-size: 20px; letter-spacing: .08em;
-    color: var(--beige); text-shadow: 0 2px 10px rgba(0, 0, 0, .6);
+    color: var(--beige); text-shadow: 0 2px 6px rgba(0, 0, 0, .85), 0 0 14px rgba(0, 0, 0, .6);
   }
 }
 
@@ -647,4 +636,18 @@ body.sobre-cerrado { overflow: hidden; }
 @media (min-width: 900px) {
   /* En computadora la foto se muestra completa, sin recortar, a todo el ancho */
   .foto-cielo img, .foto-besos img, .foto-dron img, .foto-baile img { height: auto; }
+}
+
+/* Ajustes finales de la portada (celular y escritorio) */
+@media (max-width: 899px) {
+  /* Celular: la ola del borde de la foto es del color del fondo (corta la foto) */
+  .hero .foto::after { background-image: none; background-color: var(--beige); }
+  /* Monograma sobre la foto, un poco más arriba; la flecha sobre la foto, más arriba aún */
+  /* El monograma va fijo sobre la foto (no con margen negativo, que encogía la portada y tapaba la ola) */
+  .hero-monograma { position: absolute; left: 50%; top: 254px; transform: translateX(-50%); margin: 0; width: min(40vw, 150px); }
+  .hero .hero-bajar {
+    display: flex; position: absolute; left: 50%; top: 118px; transform: translateX(-50%);
+    margin: 0; height: 60px; z-index: 3;
+  }
+  .hero .hero-bajar span { border-color: var(--beige); }
 }
