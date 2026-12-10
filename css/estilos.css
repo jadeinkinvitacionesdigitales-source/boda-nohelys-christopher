@@ -62,12 +62,13 @@ body.sobre-cerrado { overflow: hidden; }
   color: var(--vino); transition: opacity .5s; pointer-events: none;
 }
 .sobre-ante { font-family: var(--f-caps); font-size: 12px; letter-spacing: .32em; text-transform: uppercase; }
-.sobre-nombres { font-family: var(--f-caps); font-size: clamp(26px, 7.4vw, 40px); letter-spacing: .02em; line-height: 1.2; padding: 0 12px; text-align: center; text-shadow: 0 1px 16px rgba(255, 255, 255, .8); }
+.sobre-bienvenida { font-family: var(--f-texto); font-size: 19px; letter-spacing: .02em; color: var(--verde-oscuro, #3d4628); text-shadow: 0 1px 12px rgba(255, 255, 255, .8); }
+.sobre-nombres { font-family: var(--f-caps); font-size: clamp(24px, 6.6vw, 34px); letter-spacing: .08em; text-transform: uppercase; line-height: 1.2; padding: 0 12px; text-align: center; text-shadow: 0 1px 14px rgba(255, 255, 255, .8); }
 .sobre-toca {
-  margin-top: 6px; padding: 9px 24px; border-radius: 999px;
-  background: rgba(243, 236, 224, .9); border: 1px solid var(--burgundy);
-  font-family: var(--f-mono); font-size: 12px; letter-spacing: .16em; text-transform: uppercase;
-  animation: latido 1.8s ease-in-out infinite;
+  margin-top: 10px; padding: 12px 34px; border-radius: 999px;
+  background: #fbf6ea; border: 1.5px solid var(--vino);
+  box-shadow: 0 3px 0 var(--vino);
+  font-family: var(--f-texto); font-size: 15px; letter-spacing: .16em; text-transform: uppercase; color: var(--vino);
 }
 .sobre.abriendo .sobre-texto { opacity: 0; }
 .sobre.sale { opacity: 0; visibility: hidden; }
