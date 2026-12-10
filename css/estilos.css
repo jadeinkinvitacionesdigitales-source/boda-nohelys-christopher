@@ -628,9 +628,11 @@ body.sobre-cerrado { overflow: hidden; }
 .decor {
   position: relative; z-index: 1; display: grid; grid-template-columns: repeat(4, minmax(0, 1fr));
   justify-items: center; align-items: center; gap: clamp(4px, 2cqw, 20px);
-  margin-top: clamp(10px, 3cqw, 24px); background: var(--beige); padding: 4px 0;
+  margin-top: clamp(10px, 3cqw, 24px); background: var(--beige); padding: 6px 2cqw;
 }
-.decor img { width: 100%; max-width: 180px; height: auto; mix-blend-mode: multiply; }
+.decor img { width: 100%; max-width: 200px; height: auto; mix-blend-mode: multiply; }
+.decor img:first-child { justify-self: start; }
+.decor img:last-child { justify-self: end; }
 
 /* Foto de los caballos (vertical): grande a pantalla completa; Dress code en crema a todo el ancho */
 .foto-baile img { height: auto; }
