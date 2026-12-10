@@ -40,28 +40,18 @@
     botonMusica.addEventListener('click', () => (audio.paused ? audio.reproducir() : audio.pause()));
   }
 
-  // ---------- Sobre de apertura ----------
+  // ---------- Portada de apertura (dibujo + nombres + botón) ----------
   const sobre = q('#sobre');
-  const video = q('#sobre-video');
-  video.muted = true; // Safari necesita la propiedad, no solo el atributo
-  const finSobre = 5.2; // El video empieza a aclararse antes del tramo estático.
   let abierto = false;
-  let respaldo;
-  const cortarEnLaApertura = () => {
-    if (video.currentTime >= finSobre) terminar();
-  };
   const terminar = () => {
     if (sobre.classList.contains('sale')) return;
-    clearTimeout(respaldo);
-    video.removeEventListener('timeupdate', cortarEnLaApertura);
-    video.pause();
     sobre.classList.add('sale');
     document.body.classList.remove('sobre-cerrado');
     setTimeout(() => sobre.remove(), 400);
     revisarAparecer();
   };
   if (location.hash) {
-    // Enlace directo a una sección: sin sobre
+    // Enlace directo a una sección: sin portada
     sobre.remove();
     document.body.classList.remove('sobre-cerrado');
   } else {
@@ -70,10 +60,7 @@
       abierto = true;
       sobre.classList.add('abriendo');
       if (audio) audio.reproducir();
-      video.addEventListener('timeupdate', cortarEnLaApertura);
-      video.addEventListener('ended', terminar, { once: true });
-      respaldo = setTimeout(terminar, 6500);
-      video.play().catch(terminar);
+      terminar();
     });
   }
 
