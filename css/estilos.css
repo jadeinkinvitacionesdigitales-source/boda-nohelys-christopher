@@ -487,12 +487,32 @@ body.sobre-cerrado { overflow: hidden; }
 @media (min-width: 900px) {
   #invitacion { overflow: visible; }
   .hero { width: 100vw; margin-left: calc(50% - 50vw); }
-  .hero .foto { aspect-ratio: auto; height: 100vh; background-size: cover; background-position: center 30%; }
+  .hero .foto { aspect-ratio: auto; height: 100vh; background-size: cover; background-position: 42% 22%; }
   .hero .foto-difuminada:not(.vacia) { -webkit-mask-image: none; mask-image: none; }
   .hero-monograma {
     position: absolute; left: 50%; top: 50%; transform: translate(-50%, -50%);
-    margin: 0; width: 200px; z-index: 2;
+    margin: 0; width: 280px; z-index: 2;
   }
+  .hero-bajar {
+    position: absolute; left: 50%; bottom: calc(clamp(40px, 9vw, 90px) + 18px); transform: translateX(-50%);
+    z-index: 3; display: flex; flex-direction: column; align-items: center; height: 60px;
+    text-decoration: none;
+  }
+  .hero-bajar span {
+    display: block; width: 22px; height: 22px; margin: -9px 0;
+    border-right: 3px solid var(--beige); border-bottom: 3px solid var(--beige);
+    transform: rotate(45deg); opacity: 0;
+    filter: drop-shadow(0 2px 4px rgba(0, 0, 0, .5));
+    animation: flecha-bajar 1.8s ease-in-out infinite;
+  }
+  .hero-bajar span:nth-child(2) { animation-delay: .25s; }
+  .hero-bajar span:nth-child(3) { animation-delay: .5s; }
+  @keyframes flecha-bajar {
+    0% { opacity: 0; transform: translate(0, -8px) rotate(45deg); }
+    40% { opacity: 1; }
+    100% { opacity: 0; transform: translate(0, 12px) rotate(45deg); }
+  }
+  @media (prefers-reduced-motion: reduce) { .hero-bajar span { animation: none; opacity: 1; } }
   .hero-texto { display: none; }
   .hero-monograma .monograma { background: #fbf6ea; }
   .hero-frase {
