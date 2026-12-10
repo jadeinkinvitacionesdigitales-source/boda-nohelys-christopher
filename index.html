@@ -19,7 +19,7 @@
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Bodoni+Moda:opsz,wght@6..96,400;6..96,500&family=Cormorant+Garamond:ital,wght@0,400;0,500;1,400&family=Courier+Prime&family=Pinyon+Script&display=swap" rel="stylesheet">
-<link rel="stylesheet" href="css/estilos.css?v=flechas-celular-20261210">
+<link rel="stylesheet" href="css/estilos.css?v=itinerario-transp-20261210">
 </head>
 <body class="sobre-cerrado">
 
@@ -122,13 +122,39 @@
       <a class="boton aparece" id="ver-ubicacion" href="#" target="_blank" rel="noopener">Ver ubicación <span aria-hidden="true">›</span></a>
     </div>
 
-    <ol class="linea-tiempo aparece">
-      <li><span class="icono" aria-hidden="true">♥</span><span class="evento-script">Ceremonia</span></li>
-      <li><span class="icono" aria-hidden="true">♥</span><span class="evento-script">Cóctel</span></li>
-      <li><span class="icono" aria-hidden="true">♥</span><span class="evento-script">Comida</span></li>
-      <li><span class="icono" aria-hidden="true">♥</span><span class="evento-script">Baile</span></li>
-      <li><span class="icono" aria-hidden="true">♥</span><span class="evento-script">¡y más baile!</span></li>
+    <!-- Línea de tiempo tipo ilustración: cada momento con su dibujo -->
+    <ol class="itin aparece">
+      <li class="itin-fila">
+        <img class="itin-dibujo" src="media/itinerario/disco.webp" alt="" loading="lazy">
+        <div class="itin-texto"><p class="itin-hora">6:40 p. m.</p><p class="itin-nombre">Llegada</p><p class="itin-desc">Llegar 20 minutos antes para acomodarse</p></div>
+      </li>
+      <li class="itin-fila">
+        <img class="itin-dibujo" src="media/itinerario/botella.webp" alt="" loading="lazy">
+        <div class="itin-texto"><p class="itin-hora">7:00 p. m.</p><p class="itin-nombre">Ceremonia</p><p class="itin-desc">El «sí, acepto»</p></div>
+      </li>
+      <li class="itin-fila">
+        <img class="itin-dibujo" src="media/itinerario/brindis-pulsera.webp" alt="" loading="lazy">
+        <div class="itin-texto"><p class="itin-hora">8:40 p. m.</p><p class="itin-nombre">Cóctel</p><p class="itin-desc">Para ir calentando motores</p></div>
+      </li>
+      <li class="itin-fila">
+        <img class="itin-dibujo" src="media/itinerario/coctel.webp" alt="" loading="lazy">
+        <div class="itin-texto"><p class="itin-hora">9:10 p. m.</p><p class="itin-nombre">Cena</p><p class="itin-desc">Barriga llena, corazón contento</p></div>
+      </li>
+      <li class="itin-fila">
+        <img class="itin-dibujo" src="media/itinerario/brindis-manga.webp" alt="" loading="lazy">
+        <div class="itin-texto"><p class="itin-hora">10:15 p. m.</p><p class="itin-nombre">Brindis</p><p class="itin-desc">Copas arriba</p></div>
+      </li>
+      <li class="itin-fila">
+        <img class="itin-dibujo" src="media/itinerario/popper.webp" alt="" loading="lazy">
+        <div class="itin-texto"><p class="itin-hora">10:30 p. m.</p><p class="itin-nombre">¡Que empiece lo bueno!</p><p class="itin-desc">A darlo todo en la pista</p></div>
+      </li>
     </ol>
+    <div class="itin-decor" aria-hidden="true">
+      <img src="media/itinerario/camara.webp" alt="" loading="lazy">
+      <img src="media/itinerario/pastel.webp" alt="" loading="lazy">
+      <img src="media/itinerario/gato.webp" alt="" loading="lazy">
+      <img src="media/itinerario/caballos.webp" alt="" loading="lazy">
+    </div>
   </section>
 
   <section class="foto-cielo foto-baile" aria-label="Nohelys y Christopher a caballo en el campo">
@@ -308,7 +334,7 @@
   </form>
 </dialog>
 
-<script src="config.js?v=flechas-celular-20261210"></script>
-<script src="js/invitacion.js?v=flechas-celular-20261210"></script>
+<script src="config.js?v=itinerario-transp-20261210"></script>
+<script src="js/invitacion.js?v=itinerario-transp-20261210"></script>
 </body>
 </html>
