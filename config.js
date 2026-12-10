@@ -35,7 +35,6 @@ window.BODA = {
     portada: 'media/fotos/portada-principal.webp',
     dressCode: 'media/fotos/A7V06586.webp',
     obsequios: 'media/fotos/A7V06615.webp',
-    final: 'media/fotos/beso-caballo.webp',
     // Álbum: carrusel con las 18 fotos a pantalla grande (orden del video de referencia)
     album: [
       'media/fotos/carrusel-01.webp',
