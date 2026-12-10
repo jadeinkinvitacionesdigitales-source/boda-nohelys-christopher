@@ -33,7 +33,7 @@ body {
 }
 /* En computadora: columna de celular sobre rayas suaves */
 @media (min-width: 560px) {
-  body { background: repeating-linear-gradient(90deg, var(--aceituna) 0 24px, var(--beige) 24px 48px); }
+  body { background: repeating-linear-gradient(90deg, var(--aceituna) 0 24px, var(--beige) 24px 48px) fixed; }
   #invitacion { box-shadow: 0 0 60px rgba(73, 11, 26, .18); }
 }
 #invitacion { max-width: var(--ancho); margin: 0 auto; background: var(--beige); overflow-x: hidden; }
@@ -418,6 +418,7 @@ body.sobre-cerrado { overflow: hidden; }
 /* Corte de la foto: una ola del color del fondo, sin difuminar */
 .hero .foto { position: relative; }
 .hero .foto::after {
+  background-attachment: fixed;
   content: ""; position: absolute; left: 0; right: 0; bottom: -1px; height: 14%;
   background: repeating-linear-gradient(90deg, var(--beige) 0 24px, var(--aceituna) 24px 48px);
   -webkit-mask: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 1000 100' preserveAspectRatio='none'%3E%3Cpath d='M0 60 Q250 5 500 45 T1000 35 V100 H0Z' fill='%23f3ece0'/%3E%3C/svg%3E") center / 100% 100% no-repeat;
@@ -427,6 +428,7 @@ body.sobre-cerrado { overflow: hidden; }
 /* Rayas de ancho completo: misma franja que la ola de la foto, sin cortes entre fondos */
 .portada.rayas { background: none; isolation: isolate; }
 .portada.rayas::before {
+  background-attachment: fixed;
   content: ""; position: absolute; top: 0; bottom: 0; z-index: -1;
   left: calc(50% - 50vw); width: 100vw;
   background-image:
@@ -505,6 +507,7 @@ body.sobre-cerrado { overflow: hidden; }
   object-fit: cover; object-position: 50% 40%;
 }
 .foto-cielo::after {
+  background-attachment: fixed;
   content: ""; position: absolute; left: 0; right: 0; bottom: -1px;
   height: clamp(40px, 9vw, 90px);
   background: repeating-linear-gradient(90deg, var(--beige) 0 24px, var(--aceituna) 24px 48px);
