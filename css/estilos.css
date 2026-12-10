@@ -469,17 +469,11 @@ body.sobre-cerrado { overflow: hidden; }
   background: #142208; /* verde oscuro del video de referencia */
   margin-left: calc(50% - 50vw); width: 100vw;
 }
-/* Pie: crema a todo el ancho (sin rayas) con la columna vino al centro */
+/* Pie: vino a todo el ancho */
 .pie {
-  position: relative; isolation: isolate;
   margin-left: calc(50% - 50vw); width: 100vw;
   padding-top: 92px;
-  background: var(--beige);
-}
-.pie::before {
-  content: ""; position: absolute; top: 0; bottom: 0; left: 50%; z-index: -1;
-  transform: translateX(-50%); width: min(600px, 100%);
-  background: linear-gradient(var(--beige), var(--vino) 78px, var(--vino));
+  background: var(--vino);
 }
 
 .galeria .boton { margin-top: 18px; }
@@ -560,8 +554,8 @@ body.sobre-cerrado { overflow: hidden; }
   background: var(--beige);
 }
 
-/* Espacio reservado para la siguiente foto (se verá azul claro hasta que se cambie) */
-.foto-vacia { height: clamp(440px, 125vw, 640px); background: var(--azul-claro); }
+/* Foto final: su ola abajo se funde con el vino del pie */
+.foto-final::after { background: var(--vino); }
 
 /* Confirma (RSVP) a todo el ancho en crema, sin rayas */
 #rsvp {
