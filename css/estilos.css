@@ -413,6 +413,33 @@ body.sobre-cerrado { overflow: hidden; }
 .familias p { margin: 3px 0; line-height: 1.22; }
 .familias .familias-titulo { font-size: .76rem; letter-spacing: .09em; }
 .hero .foto, .foto-suelta .foto { aspect-ratio: 3 / 2; background-size: contain; }
+/* Celular: la portada ocupa más alto y la pareja queda centrada, con cabezas visibles */
+.hero .foto { aspect-ratio: 4 / 5; background-size: cover; background-position: 42% 20%; }
+.hero-monograma { margin: -170px auto 0; width: min(40vw, 150px); }
+.hero .hero-texto { padding-top: 46px; }
+
+/* Flechitas animadas que invitan a bajar a la invitación */
+.hero-bajar {
+  z-index: 3; display: flex; flex-direction: column; align-items: center;
+  height: 60px; margin: 4px auto 0; text-decoration: none;
+}
+.hero-bajar span {
+  display: block; width: 22px; height: 22px; margin: -9px 0;
+  border-right: 3px solid var(--beige); border-bottom: 3px solid var(--beige);
+  transform: rotate(45deg); opacity: 0;
+  filter: drop-shadow(0 2px 4px rgba(0, 0, 0, .5));
+  animation: flecha-bajar 1.8s ease-in-out infinite;
+}
+.hero-bajar span:nth-child(2) { animation-delay: .25s; }
+.hero-bajar span:nth-child(3) { animation-delay: .5s; }
+@keyframes flecha-bajar {
+  0% { opacity: 0; transform: translate(0, -8px) rotate(45deg); }
+  40% { opacity: 1; }
+  100% { opacity: 0; transform: translate(0, 12px) rotate(45deg); }
+}
+@media (prefers-reduced-motion: reduce) { .hero-bajar span { animation: none; opacity: 1; } }
+.hero-monograma .monograma { background: #fbf6ea; filter: drop-shadow(0 3px 10px rgba(0, 0, 0, .7)); }
+.hero-monograma { filter: drop-shadow(0 2px 10px rgba(0, 0, 0, .6)); }
 
 .hero-texto { position: static; padding: 18px 10px 22px; }
 .foto-bn .foto { filter: none; }
@@ -495,24 +522,7 @@ body.sobre-cerrado { overflow: hidden; }
   }
   .hero-bajar {
     position: absolute; left: 50%; bottom: calc(clamp(40px, 9vw, 90px) + 18px); transform: translateX(-50%);
-    z-index: 3; display: flex; flex-direction: column; align-items: center; height: 60px;
-    text-decoration: none;
   }
-  .hero-bajar span {
-    display: block; width: 22px; height: 22px; margin: -9px 0;
-    border-right: 3px solid var(--beige); border-bottom: 3px solid var(--beige);
-    transform: rotate(45deg); opacity: 0;
-    filter: drop-shadow(0 2px 4px rgba(0, 0, 0, .5));
-    animation: flecha-bajar 1.8s ease-in-out infinite;
-  }
-  .hero-bajar span:nth-child(2) { animation-delay: .25s; }
-  .hero-bajar span:nth-child(3) { animation-delay: .5s; }
-  @keyframes flecha-bajar {
-    0% { opacity: 0; transform: translate(0, -8px) rotate(45deg); }
-    40% { opacity: 1; }
-    100% { opacity: 0; transform: translate(0, 12px) rotate(45deg); }
-  }
-  @media (prefers-reduced-motion: reduce) { .hero-bajar span { animation: none; opacity: 1; } }
   .hero-texto { display: none; }
   .hero-monograma .monograma { background: #fbf6ea; }
   .hero-frase {
