@@ -82,9 +82,10 @@ body.sobre-cerrado { overflow: hidden; }
   margin: -190px auto 0; width: min(32vw, 124px);
 }
 .hero-monograma .monograma {
-  margin: 0; width: 100%; aspect-ratio: 905 / 1134; background: #f6efe2;
-  -webkit-mask: url("../media/monograma-hero.png") center / contain no-repeat;
-  mask: url("../media/monograma-hero.png") center / contain no-repeat;
+  margin: 0; width: 100%; aspect-ratio: 651 / 532; background: #fbf6ea;
+  -webkit-mask: url("../media/iniciales-hero.png") center / contain no-repeat;
+  mask: url("../media/iniciales-hero.png") center / contain no-repeat;
+  filter: drop-shadow(0 3px 8px rgba(0, 0, 0, .6));
 }
 .hero-texto .sobre-ante { display: block; }
 .hero-nombres { font-family: var(--f-script); font-size: clamp(40px, 11vw, 54px); line-height: 1.2; padding: 0 12px; }
@@ -441,11 +442,10 @@ body.sobre-cerrado { overflow: hidden; }
   .hero .foto-difuminada:not(.vacia) { -webkit-mask-image: none; mask-image: none; }
   .hero-monograma {
     position: absolute; left: 50%; bottom: 7vh; transform: translateX(-50%);
-    margin: 0; width: 190px; z-index: 2;
-    filter: drop-shadow(0 0 12px rgba(243, 236, 224, .85));
+    margin: 0; width: 200px; z-index: 2;
   }
   .hero-texto { display: none; }
-  .hero-monograma .monograma { background: var(--vino); }
+  .hero-monograma .monograma { background: #fbf6ea; }
   .hero-frase {
     display: block; position: absolute; left: 0; right: 0; bottom: calc(7vh + 232px); z-index: 2;
     text-align: center; font-family: var(--f-caps); font-size: 20px; letter-spacing: .08em;
