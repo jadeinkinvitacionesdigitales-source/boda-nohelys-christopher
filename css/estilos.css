@@ -130,7 +130,8 @@ body.sobre-cerrado { overflow: hidden; }
 .encaje-familias p { margin: .2cqw 0; }
 .encaje-familias-titulo { font-weight: 700; text-transform: uppercase; letter-spacing: 0; font-size: 2.5cqw; }
 .encaje-amp { font-family: var(--f-caps); font-style: italic; color: var(--slate); }
-.encaje-puntos { margin: 1.6cqw 0; color: var(--slate); font-size: 2cqw; letter-spacing: .3em; line-height: 1; }
+.encaje-recuerdo { margin: 2.2cqw 0 0; font-family: var(--f-texto); font-style: italic; font-size: 2.5cqw; line-height: 1.2; color: var(--vino); }
+.encaje-puntos { margin: 2.6cqw 0 1.6cqw; color: var(--slate); font-size: 2cqw; letter-spacing: .3em; line-height: 1; }
 .encaje-nombres { margin: 0; display: flex; flex-direction: column; align-items: center; line-height: 1; color: var(--vino); }
 .encaje-nombre { font-family: var(--f-script); font-size: 9.2cqw; line-height: 1.1; }
 .encaje-amp-grande { font-family: var(--f-script); font-size: 6cqw; line-height: 1; color: var(--slate); margin: 0; }
