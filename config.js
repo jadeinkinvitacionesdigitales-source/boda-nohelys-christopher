@@ -32,7 +32,7 @@ window.BODA = {
   // Fotos de los novios (solo de los dos juntos). Vacías = recuadro "Foto de los novios".
   // Después de "|" va qué parte de la foto se ve cuando se recorta (horizontal vertical).
   fotos: {
-    portada: 'media/fotos/A7V06513.webp',
+    portada: 'media/fotos/portada-principal.webp',
     dressCode: 'media/fotos/A7V06586.webp',
     obsequios: 'media/fotos/A7V06615.webp',
     final: 'media/fotos/A7V06850.webp',
