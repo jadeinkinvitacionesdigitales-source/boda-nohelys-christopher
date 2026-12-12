@@ -166,17 +166,24 @@
 
   // ---------- Copiar número de cuenta ----------
   document.querySelectorAll('[data-copiar]').forEach((b) => b.addEventListener('click', () => {
-    const texto = document.getElementById(b.dataset.copiar).textContent.trim();
+    const nodo = document.getElementById(b.dataset.copiar);
+    const texto = nodo.textContent.trim();
     const marcar = () => { b.textContent = 'Cuenta copiada'; setTimeout(() => { b.textContent = 'Copiar cuenta'; }, 2000); };
-    if (navigator.clipboard && navigator.clipboard.writeText) {
-      navigator.clipboard.writeText(texto).then(marcar, () => {});
-    } else {
-      const r = document.createRange(); r.selectNodeContents(document.getElementById(b.dataset.copiar));
+    const copiarConSeleccion = () => {
+      const r = document.createRange(); r.selectNodeContents(nodo);
       const s = window.getSelection(); s.removeAllRanges(); s.addRange(r);
-      try { document.execCommand('copy'); marcar(); } catch (e) { /* sin acceso al portapapeles */ }
+      let ok = false;
+      try { ok = document.execCommand('copy'); } catch (e) { ok = false; }
       s.removeAllRanges();
+      if (ok) marcar();
+    };
+    if (navigator.clipboard && navigator.clipboard.writeText) {
+      navigator.clipboard.writeText(texto).then(marcar, copiarConSeleccion);
+    } else {
+      copiarConSeleccion();
     }
   }));
+
   // ---------- Ventanas ----------
   document.querySelectorAll('[data-abrir]').forEach((b) => b.addEventListener('click', () => {
     const m = document.getElementById(b.dataset.abrir);
