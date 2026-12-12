@@ -592,6 +592,12 @@ body.sobre-cerrado { overflow: hidden; }
 /* Foto final: su ola abajo se funde con el vino del pie */
 .foto-final::after { background: var(--vino); }
 
+/* Transporte y estacionamiento: a todo el ancho en crema, sin rayas */
+#llegar {
+  margin-left: calc(50% - 50vw); width: 100vw;
+  background: var(--beige);
+}
+
 /* Confirma (RSVP) a todo el ancho en crema, sin rayas */
 #rsvp {
   margin-left: calc(50% - 50vw); width: 100vw;
