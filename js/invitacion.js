@@ -164,6 +164,19 @@
   reloj = setInterval(actualizar, 1000);
   actualizar();
 
+  // ---------- Copiar número de cuenta ----------
+  document.querySelectorAll('[data-copiar]').forEach((b) => b.addEventListener('click', () => {
+    const texto = document.getElementById(b.dataset.copiar).textContent.trim();
+    const marcar = () => { b.textContent = 'Cuenta copiada'; setTimeout(() => { b.textContent = 'Copiar cuenta'; }, 2000); };
+    if (navigator.clipboard && navigator.clipboard.writeText) {
+      navigator.clipboard.writeText(texto).then(marcar, () => {});
+    } else {
+      const r = document.createRange(); r.selectNodeContents(document.getElementById(b.dataset.copiar));
+      const s = window.getSelection(); s.removeAllRanges(); s.addRange(r);
+      try { document.execCommand('copy'); marcar(); } catch (e) { /* sin acceso al portapapeles */ }
+      s.removeAllRanges();
+    }
+  }));
   // ---------- Ventanas ----------
   document.querySelectorAll('[data-abrir]').forEach((b) => b.addEventListener('click', () => {
     const m = document.getElementById(b.dataset.abrir);
