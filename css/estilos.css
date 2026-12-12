@@ -246,6 +246,7 @@ body.sobre-cerrado { overflow: hidden; }
   position: relative; width: 86px; height: 40px; border: 1px solid rgba(82, 80, 80, .25);
 }
 /* Raya diagonal: estos colores NO se usan */
+.paleta-sugerida span::after { display: none; }
 .paleta span::after {
   content: ""; position: absolute; inset: -6px -4px;
   background: linear-gradient(to top right, transparent calc(50% - 1.5px), var(--burgundy) calc(50% - 1.5px), var(--burgundy) calc(50% + 1.5px), transparent calc(50% + 1.5px));

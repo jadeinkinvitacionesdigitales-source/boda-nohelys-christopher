@@ -15,7 +15,7 @@ window.BODA = {
   // Recepción
   lugar: 'JW Marriott Panamá, Salón Vista Pacific, piso 66',
   mapa: 'https://www.google.com/maps/search/?api=1&query=JW+Marriott+Panama',
-  rsvpLimite: '15 de enero de 2027',
+  rsvpLimite: '6 de febrero de 2027',
 
   // Dirección /exec del Apps Script (hoja de Google). Ahí llegan las confirmaciones y canciones,
   // y de ahí las lee el panel. Vacío = todavía no se puede confirmar ni enviar canciones.
