@@ -19,7 +19,7 @@ window.BODA = {
 
   // Dirección /exec del Apps Script (hoja de Google). Ahí llegan las confirmaciones y canciones,
   // y de ahí las lee el panel. Vacío = todavía no se puede confirmar ni enviar canciones.
-  scriptUrl: '',
+  scriptUrl: 'https://script.google.com/macros/s/AKfycbyMIds6olMhoXrUKJyEJODhmG_qM7BHTgoT_PxmsQeIRM6osH-rD0MIPTywpBGqvM9U1A/exec',
 
   // Carpeta de Google Drive para que los invitados suban sus fotos
   // (compartida como "Cualquier persona con el enlace — Editor"). Vacío = el botón no se muestra.
