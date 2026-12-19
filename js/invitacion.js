@@ -5,12 +5,9 @@
   const params = new URLSearchParams(location.search);
 
   // ---------- Aviso para papás: solo en el enlace con ?ninos=1 ----------
-  // Se recuerda en el navegador para que siga apareciendo si vuelven a abrir la invitación sin el ?ninos=1
-  let conNinos = params.get('ninos') === '1';
-  try {
-    if (conNinos) localStorage.setItem('boda-nc-ninos', '1');
-    else conNinos = localStorage.getItem('boda-nc-ninos') === '1';
-  } catch (e) { /* sin almacenamiento */ }
+  // No se recuerda en el navegador: sin el parámetro nunca aparece. Se borra la marca vieja de versiones anteriores.
+  const conNinos = params.get('ninos') === '1';
+  try { localStorage.removeItem('boda-nc-ninos'); } catch (e) { /* sin almacenamiento */ }
   if (conNinos) q('#aviso-ninos').hidden = false;
 
   // ---------- Música ----------
